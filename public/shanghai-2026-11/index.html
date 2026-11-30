@@ -13,7 +13,7 @@
 .hero{padding:6px 0 12px}.hero h1{margin:2px 0 8px;font-size:1.8rem}.sub,.card p{color:var(--muted);line-height:1.6}.daymeta{font-size:.8rem;color:#777;font-weight:700}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#e6eee9;color:#28503d;font-weight:700;font-size:.78rem}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:0;background:rgba(247,245,240,.96);z-index:900}
-.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 14px;font-weight:700;min-height:44px;cursor:pointer;font:inherit}.tabs button.active{background:#1f2937;color:#fff}
+.tabs button,.tabs a.tab-link{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 14px;font-weight:700;min-height:44px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;text-decoration:none;color:inherit;gap:4px}.tabs button.active{background:#1f2937;color:#fff}.tabs a.tab-link .tab-hint{font-size:.68rem;font-weight:700;color:var(--muted)}
 .notice{padding:12px 14px;border-radius:14px;background:#fff8e8;color:#765f23;line-height:1.55;margin:0 0 12px}
 #map{height:360px;border:1px solid var(--line);border-radius:18px;background:#e8e6df;margin-bottom:12px}
 .maphelp{font-size:.82rem;color:var(--muted);line-height:1.5;margin:0 2px 14px}
@@ -95,9 +95,9 @@ body.has-trip-day-nav{padding-bottom:72px}
 <body><main class="wrap">
 <a class="back" href="../">← 所有旅程</a>
 <section class="hero" id="overview">
-  <div class="daymeta">2026/11/23–11/29 · 行前 brief 已對齊 · 公開不含私人聯絡</div>
+  <div class="daymeta">2026/11/23–11/29 · 已完成的旅程</div>
   <h1>🇨🇳 上海江南</h1>
-  <p class="sub">跟團七日：浦東／寶山 → 嘉興南湖 → 徑山／青山湖 → 紹興 → 鹽官 → 南潯／湖州 → 滴水湖返台。D6 宮宴漢服／妝髮為可選加價；11/26 晚餐自理。</p>
+  <p class="sub">跟團七日：浦東／寶山 → 嘉興南湖 → 徑山／青山湖 → 紹興 → 鹽官 → 南潯／湖州 → 滴水湖返台。下方可開獨立遊記；規劃行程與自費選項仍保留。</p>
   <div class="pills">
     <span class="pill">7 天團體旅行</span>
     <span class="pill">11/23 14:50 小港集合</span>
@@ -110,6 +110,7 @@ body.has-trip-day-nav{padding-bottom:72px}
 
 <nav class="tabs" aria-label="上海旅行內容" id="mainTabs">
   <button type="button" class="active" data-tab="plan">規劃行程</button>
+  <a class="tab-link" href="/s/zb51p6mk/">📖 遊記<span class="tab-hint">圖文·61 張</span></a>
   <button type="button" data-tab="practical">實用資訊</button>
   <button type="button" data-tab="info">航班・住宿</button>
   <button type="button" data-tab="extras">自費選項</button>
@@ -267,13 +268,8 @@ body.has-trip-day-nav{padding-bottom:72px}
     <p><strong>2026/10/11</strong>：確認參加 <strong>11/23 出發</strong> 梯次（11/23–11/29）。</p>
     <p><strong>2026/10/31</strong>：企劃補景點導覽／實用資訊／每日三行；手機頁成品化。</p>
     <p><strong>2026/11/05</strong>：依行前 brief 更新集合鐘點、六晚飯店、日序（南湖改 D2、青山湖改 D3）、餐標、行李／電源／天氣；公開檔省略私人聯絡。</p>
+    <p><strong>2026/11/30</strong>：獨立遊記上線（61 張），單向連到 <code>/s/zb51p6mk/</code>。</p>
   </div>
-</section>
-
-<section class="card" id="travelogue-placeholder" hidden aria-live="polite">
-  <h2 class="sectiontitle">遊記</h2>
-  <p class="why">上海江南 2026.11 回程後若有獨立遊記，會以不公開聯想的 <code>/s/&lt;亂碼&gt;/</code> 網址單向連結；目前尚未建立，完成後會自這裡開啟。</p>
-  <p class="small">規劃頁仍保留「今天」「總覽」與行程卡；遊記內容不預先編寫。</p>
 </section>
 </main>
 
@@ -421,7 +417,7 @@ const days=[
 }
 ];
 /** Optional public travelogue path; null = none (post-trip stays at overview). */
-const TRAVELOGUE_HREF=null;
+const TRAVELOGUE_HREF="/s/zb51p6mk/";
 
 function mapsUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
@@ -593,11 +589,6 @@ function showIdeasPanel(){
     travelogueHref:TRAVELOGUE_HREF,
     navEl:nav,
     compactBottomNav:true,
-    onTraveloguePlaceholder:function(){
-      showPlanPanel();
-      var el=document.getElementById("travelogue-placeholder");
-      if(el){el.hidden=false;el.scrollIntoView({behavior:"smooth",block:"start"})}
-    },
     extraNavButtons:[{text:"記錄",className:"is-ideas",onClick:showIdeasPanel}],
     onSelectDay:function(i){
       showPlanPanel();
