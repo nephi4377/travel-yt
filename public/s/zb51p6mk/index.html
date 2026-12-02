@@ -128,8 +128,12 @@ iframe{border:0;display:block;width:100%;height:100%}
 
 .essay{padding:2.75rem 1.15rem 5rem}
 .lede{max-width:var(--measure);margin:0 auto 1rem}
-.lede p,.day > p,.feature-banquet > p:not(.feature-label){
+.lede p,.day > p{
   margin:0 0 1.1em;
+  max-width:var(--measure);
+}
+.feature-banquet > p:not(.feature-label){
+  margin:0 auto 1.1em;
   max-width:var(--measure);
 }
 .day{max-width:72rem;margin:0 auto;padding-top:0}
@@ -180,6 +184,15 @@ iframe{border:0;display:block;width:100%;height:100%}
 .media-grid-4 img{height:min(28vw, 200px)}
 .media-grid-2 figcaption,.media-grid-3 figcaption,.media-grid-4 figcaption{padding:0 2px}
 
+/* 人像格：較高比例＋對準臉部；風景格維持上方橫幅高度 */
+.media-people.media-grid-2 img,
+.media-people.media-grid-3 img{
+  height:auto;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+  object-position:center top;
+}
+
 .media-video{max-width:min(92vw, 860px)}
 .media-video .yt-wrap{
   position:relative;width:100%;aspect-ratio:16/9;
@@ -200,8 +213,15 @@ iframe{border:0;display:block;width:100%;height:100%}
 .feature-banquet > p,
 .feature-banquet > .media-single{max-width:var(--measure);margin-left:auto;margin-right:auto}
 .feature-label{
-  margin:0 auto 1.4rem !important;
-  font-size:.7rem;letter-spacing:.28em;color:var(--muted);text-align:left;max-width:var(--measure);
+  margin:0 auto 1.35rem !important;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.7rem, 5.2vw, 2.25rem);
+  letter-spacing:.1em;
+  line-height:1.3;
+  color:var(--ink);
+  text-align:left;
+  max-width:var(--measure);
 }
 .feature-banquet > p{margin:0 auto 1.1em}
 .feature-banquet .media{margin-top:1.9rem;margin-bottom:1.9rem}
@@ -228,8 +248,21 @@ body.lb-lock{overflow:hidden}
   .media-grid-3{grid-template-columns:1fr 1fr}
   .media-grid-3 .fig:last-child:nth-child(3){grid-column:1 / -1}
   .media-grid-3 .fig:last-child:nth-child(3) img{height:min(48vw, 260px)}
+  /* 人像第三張全寬：勿壓成矮橫條，改可讀的直幅比例 */
+  .media-people.media-grid-3 .fig:last-child:nth-child(3) img{
+    height:auto;
+    aspect-ratio:3 / 4;
+    object-fit:cover;
+    object-position:center top;
+  }
   .media-grid-4{grid-template-columns:1fr 1fr}
   .media-grid-2 img{height:min(48vw, 220px)}
+  .media-people.media-grid-2 img{
+    height:auto;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:center top;
+  }
   .media-grid-4 img{height:min(42vw, 200px)}
   .media-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 }
@@ -315,9 +348,9 @@ body.lb-lock{overflow:hidden}
 <section class="day"><h2 id="day-4">Day 4｜11/26　蘭亭的竹林、沈園的銀杏，夜宿鹽官</h2>
 <p>這天先到蘭亭。相傳越王勾踐曾在此種蘭，漢代在此設驛亭，但真正讓這處地方流傳後世的，是東晉永和九年（三五三年）三月初三，王羲之邀友人在此修禊，曲水流觴，寫下《蘭亭集序》。眼前的園子是後世在舊址上重建的，「鵝池」碑也非二王原跡。竹子又高又密，石橋架在水上。我和太太、媽媽在竹林裡留了影，爸爸就在旁邊，側著身，沒有正對鏡頭。爸爸和媽媽後來坐到溪邊的石頭上，水從旁邊流過去。園子裡還有刻了字的石頭，紅色的綵帶掛在竹子上，媽媽站在石旁，背景全是綠的。走在竹林裡，也不必拿這些典故一一對照眼前的石頭。書法石刻很多，倒讓人想起前幾天聽到一位遊客說的：「哇——這字，寫得真是好，但我一個字都看不懂。」</p>
 <div class="media media-grid-3 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_01_lanting_2026-11-26_1001.jpg" data-alt="蘭亭竹林裡，我和太太、媽媽；爸爸側身在旁" aria-label="放大：蘭亭竹林裡，我和太太、媽媽；爸爸側身在旁"><img src="photos/d4_01_lanting_2026-11-26_1001.jpg" alt="蘭亭竹林裡，我和太太、媽媽；爸爸側身在旁" loading="lazy" decoding="async"></button><figcaption>蘭亭竹林裡，我和太太、媽媽；爸爸側身在旁</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_02_lanting_2026-11-26_1021.jpg" data-alt="爸媽坐在蘭亭溪邊" aria-label="放大：爸媽坐在蘭亭溪邊"><img src="photos/d4_02_lanting_2026-11-26_1021.jpg" alt="爸媽坐在蘭亭溪邊" loading="lazy" decoding="async"></button><figcaption>爸媽坐在蘭亭溪邊</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_03_lanting_2026-11-26_1023.jpg" data-alt="媽媽在蘭亭竹林石旁" aria-label="放大：媽媽在蘭亭竹林石旁"><img src="photos/d4_03_lanting_2026-11-26_1023.jpg" alt="媽媽在蘭亭竹林石旁" loading="lazy" decoding="async"></button><figcaption>媽媽在蘭亭竹林石旁</figcaption></figure></div>
-<p>午後到沈園。這座園子始於南宋，是陸游與唐琬故事流傳的地方，眼前的景致則經後世修復重建。相傳他在園壁題下《釵頭鳳》，詞裡的離合被讀了近千年。我們第一眼看見的，是掛著紅燈籠的樓，白牆、灰瓦，門額上的字對著水面。再往前走，小橋跨過一條窄窄的河，兩岸的樹還綠著，水把房子和橋都倒映出來。園子裡還有一塊大石，安在水池中間，石橋從旁邊繞過去。</p>
+<p>午後到沈園。這座園子始於南宋，是陸游與唐琬故事流傳的地方，眼前的景致則經後世修復重建。相傳他在園壁題下《釵頭鳳》，詞裡的離合被讀了近千年。我們第一眼看見的，是掛著紅燈籠的樓，白牆、灰瓦，門額上的字對著水面。再往前走，小橋跨過一條窄窄的河，兩岸的樹還綠著，水把房子和橋都倒映出來。園子裡還有一塊大石——斷緣石，安在水池中間，石橋從旁邊繞過去。</p>
 <div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_04_shenyuan_2026-11-26_1231.jpg" data-alt="沈園掛著紅燈籠的樓" aria-label="放大：沈園掛著紅燈籠的樓"><img src="photos/d4_04_shenyuan_2026-11-26_1231.jpg" alt="沈園掛著紅燈籠的樓" loading="lazy" decoding="async"></button><figcaption>沈園掛著紅燈籠的樓</figcaption></figure></div>
-<div class="media media-grid-2 media-scenery"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_05_shenyuan_2026-11-26_1234.jpg" data-alt="沈園的小橋與流水" aria-label="放大：沈園的小橋與流水"><img src="photos/d4_05_shenyuan_2026-11-26_1234.jpg" alt="沈園的小橋與流水" loading="lazy" decoding="async"></button><figcaption>沈園的小橋與流水</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_06_shenyuan_2026-11-26_1237.jpg" data-alt="水池中的石與橋" aria-label="放大：水池中的石與橋"><img src="photos/d4_06_shenyuan_2026-11-26_1237.jpg" alt="水池中的石與橋" loading="lazy" decoding="async"></button><figcaption>水池中的石與橋</figcaption></figure></div>
+<div class="media media-grid-2 media-scenery"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_05_shenyuan_2026-11-26_1234.jpg" data-alt="沈園的小橋與流水" aria-label="放大：沈園的小橋與流水"><img src="photos/d4_05_shenyuan_2026-11-26_1234.jpg" alt="沈園的小橋與流水" loading="lazy" decoding="async"></button><figcaption>沈園的小橋與流水</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_06_shenyuan_2026-11-26_1237.jpg" data-alt="斷緣石" aria-label="放大：斷緣石"><img src="photos/d4_06_shenyuan_2026-11-26_1237.jpg" alt="斷緣石" loading="lazy" decoding="async"></button><figcaption>斷緣石</figcaption></figure></div>
 <p>敞軒題著「孤鶴軒」，飛簷開闊，拾級便能走上去。銀杏已是一片金黃，我和太太在樹下留了一張；我再往蓮池邊走，亭子就在後面，落葉和枯荷都還在，沈園的秋意就收在這幾處景致裡。</p>
 <div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_07_shenyuan_2026-11-26_1247.jpg" data-alt="沈園的孤鶴軒" aria-label="放大：沈園的孤鶴軒"><img src="photos/d4_07_shenyuan_2026-11-26_1247.jpg" alt="沈園的孤鶴軒" loading="lazy" decoding="async"></button><figcaption>沈園的孤鶴軒</figcaption></figure></div>
 <div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_08_shenyuan_2026-11-26_1301.jpg" data-alt="銀杏樹下，我和太太" aria-label="放大：銀杏樹下，我和太太"><img src="photos/d4_08_shenyuan_2026-11-26_1301.jpg" alt="銀杏樹下，我和太太" loading="lazy" decoding="async"></button><figcaption>銀杏樹下，我和太太</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4_09_shenyuan_2026-11-26_1301.jpg" data-alt="我在沈園蓮池旁" aria-label="放大：我在沈園蓮池旁"><img src="photos/d4_09_shenyuan_2026-11-26_1301.jpg" alt="我在沈園蓮池旁" loading="lazy" decoding="async"></button><figcaption>我在沈園蓮池旁</figcaption></figure></div>
