@@ -24,6 +24,8 @@
   color: #888;
   line-height: 1.45;
   margin: 6px 2px 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .pm--1 {
   grid-template: 1fr / 1fr;
