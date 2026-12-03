@@ -97,6 +97,7 @@ body.has-trip-day-nav{padding-bottom:72px}
   <div class="pills">
     <span class="pill">10 天團體旅行</span>
     <span class="pill">12/12 08:00 桃園 T2</span>
+    <span class="pill">熱氣球團費贈送</span>
     <span class="pill">小費 USD 120</span>
   </div>
 </section>
@@ -108,7 +109,7 @@ body.has-trip-day-nav{padding-bottom:72px}
   <button type="button" class="active" data-tab="plan">規劃行程</button>
   <button type="button" data-tab="practical">實用資訊</button>
   <button type="button" data-tab="info">航班・住宿</button>
-  <button type="button" data-tab="extras">自費選項</button>
+  <button type="button" data-tab="extras">贈送・自費</button>
   <button type="button" data-tab="history">歷史記錄</button>
 </nav>
 
@@ -222,13 +223,22 @@ body.has-trip-day-nav{padding-bottom:72px}
 </section>
 
 <section class="panel" id="extras" hidden>
-  <h2 class="sectiontitle">卡帕多奇亞自費（到當地跟領隊報名）</h2>
-  <div class="notice">價錢以現場公告為準；以下為正式 PDF 參考價。</div>
+  <h2 class="sectiontitle">團費贈送・熱氣球</h2>
+  <div class="notice">報名版 PDF：特別加碼贈送熱氣球升空＋團含博斯普魯斯海峽遊船（遊船已是團含，保持）。熱氣球改為團費贈送，語意與加碼一致。</div>
   <div class="card">
-    <h3>熱氣球</h3>
-    <p class="why">約 <strong>USD 300</strong>／人。預訂以卡帕多奇亞清晨為主（約凌晨 4 點起床，依現場公佈）。天候不佳可能取消或候補；體重 &gt;100 kg、身高 &lt;120 cm 等條件通常無法搭乘（詳見 PDF）。</p>
-    <div class="tags"><span class="tag warn">天候限制</span><span class="tag opt">現地報名</span></div>
+    <h3>特別贈送熱氣球</h3>
+    <p class="why">團費贈送（報名 PDF：特別贈送必玩熱氣球，價值約 <strong>NT$10,000</strong>）。預訂以卡帕多奇亞清晨為主（約凌晨 4 點起床，依現場公佈）。</p>
+    <ul class="why" style="margin:8px 0 0;padding-left:18px">
+      <li>當日天候無法搭乘：候補隔日（不保證）；卡帕多奇亞都不成行改棉堡；棉堡也不行則回國後每人退 <strong>NT$6,000</strong>。</li>
+      <li>不搭乘者：出發前 1 個月通知可退 <strong>NT$6,000</strong>。</li>
+      <li>不能搭乘：6 歲以下、100 公斤以上、身高低於 120 公分、孕婦、懼高症／心臟病或近期手術等健康問題、行動不便。</li>
+      <li>臨時個人因素取消或球公司拒載：不退費。登籃無樓梯、需攀爬。</li>
+      <li>完成後開香檳、發證書。</li>
+    </ul>
+    <div class="tags"><span class="tag mine">團含</span><span class="tag warn">天候限制</span></div>
   </div>
+  <h2 class="sectiontitle">卡帕多奇亞自費（到當地跟領隊報名）</h2>
+  <div class="notice">價錢以現場公告為準；以下為正式 PDF 參考價。自費僅吉普車與土耳其之夜。</div>
   <div class="card">
     <h3>四輪傳動吉普車</h3>
     <p class="why">約 <strong>USD 100</strong>／人。進入私房地形拍照點；身高需 120 cm 以上；約 1.5 小時；4 人以上成行。</p>
@@ -248,6 +258,7 @@ body.has-trip-day-nav{padding-bottom:72px}
     <p><strong>2026/11/24</strong>：建立手機 canonical 頁 <code>public/turkey-2026-12/</code>；對齊集合鐘點、班機、九晚飯店店名、自費選項；公開檔省略私人聯絡與團號。</p>
     <p><strong>2026/11/24</strong>：v3 升級—景點在地歷史主題、想再了解外連、Wikimedia 風景圖馬賽克；維持地圖／日次／底部導覽。</p>
     <p><strong>2026/12/03</strong>：副標補「同行待確認」；規劃行程加十日「每日餐食」簡表並對齊卡片 meta；旅行「今天」／頁頂狀態改 Europe/Istanbul。</p>
+    <p><strong>2026/12/03</strong>：依報名版 PDF，熱氣球改團費贈送（價值約 NT$10,000）並補天候／資格／退費注意；自費僅留吉普車與土耳其之夜。航班時間未改。</p>
   </div>
 </section>
 </main>
@@ -339,7 +350,7 @@ const days=[
   id:"d4",date:"2026-12-15",shortLabel:"D4",label:"D4 12/15",title:"卡帕多奇亞全日",
   route:["奇岩怪石","岩城","三姊妹","地毯工廠"],
   pins:["fairy","uchisar","sisters","perissia"],
-  free:"自費熱氣球若成行約凌晨起床；詳見「自費選項」。連泊第二晚。",
+  free:"團費贈送熱氣球若成行約凌晨起床；詳見「贈送・自費」。連泊第二晚。",
   cards:[
     {n:"1",t:"奇岩怪石（駱駝岩／烏其沙／獵人谷）",w:"風化奇岩區下車拍照；若整修可能改玫瑰谷等。",tags:[["景點","opt"]],meta:"餐：飯店早餐／土耳其陶甕料理／飯店內用晚餐",maps:P.fairy.q,
       places:["fairy"],
