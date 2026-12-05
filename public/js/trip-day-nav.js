@@ -258,7 +258,7 @@
       } else if (phase === "during" && todayIndex != null) {
         goDay(todayIndex, false);
       } else {
-        // before / after / unknown → overview (no auto travelogue redirect)
+        // before / after / unknown → stay on itinerary overview (travelogue is manual only)
         goOverview(false);
       }
     }
