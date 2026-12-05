@@ -5,7 +5,7 @@
  * Date rules (calendar date in opts.timezone, default Asia/Taipei):
  * - within [firstDate..lastDate]: jump to that day (unless URL hash)
  * - before firstDate: stay at overview/top
- * - after lastDate: prefer travelogueHref if set, else overview/top
+ * - after lastDate: stay at overview/top (travelogue via tab/button only)
  * - hash like #d3: honor it; do not force today
  *
  * Testing: ?simDate=YYYY-MM-DD or window.__TRIP_SIM_DATE__
@@ -257,12 +257,8 @@
         goDay(hashIndex, false);
       } else if (phase === "during" && todayIndex != null) {
         goDay(todayIndex, false);
-      } else if (phase === "after" && opts.travelogueHref) {
-        setTimeout(function () {
-          goTravelogue();
-        }, 50);
       } else {
-        // before / after-without-travelogue / unknown → overview
+        // before / after / unknown → overview (no auto travelogue redirect)
         goOverview(false);
       }
     }
