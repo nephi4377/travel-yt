@@ -350,6 +350,10 @@ const days=[
   drive:["ist","pullman"],
   mapMeals:{"pullman":"首晚住宿，行程未含晚餐"},
   unmapped:[],
+  lateFood:[
+    {n:"Shish Ocakbaşı｜飯店同園區炭烤，官網至 00:00",q:"Shish Ocakbaşı Pullman Istanbul",site:"https://shish.pullmanistanbul.com/?lang=en"},
+    {n:"Dürümcü İzzet’in Yeri｜扁豆湯、土耳其薄餅",q:"Dürümcü İzzetin Yeri Yenibosna Bahçelievler",site:"https://www.yemeksepeti.com/restaurant/zxe2/durumcu-izzetin-yeri"}
+  ],
   flights:[["tpe","ist"]],
   free:"長途直飛約 12–13 小時；落地後進房休息為主。",
   cards:[
@@ -626,6 +630,15 @@ function renderDailyMap(d){
     li.append(mapLink(p.n,mapsUrl(p.q)));
     const note=d.mapMeals[id]||(p.approximate?"確切停靠點待確認":"");
     if(note)li.append(mapText("span","meta","｜"+note));
+    if(id==="pullman"&&d.lateFood){
+      d.lateFood.forEach(food=>{
+        const box=mapText("div","meta","宵夜備案｜");
+        box.append(mapLink(food.n,mapsUrl(food.q)),document.createTextNode(" · "),mapLink("店家資料 ↗",food.site));
+        li.append(box);
+      });
+      li.append(mapText("div","meta","晚到先問廚房最後點餐時間；不出門可用飯店 24 小時客房餐飲。"));
+    }
+
     list.append(li);
   });
   const notes=d.unmapped.slice();
@@ -652,6 +665,7 @@ function renderDailyMap(d){
     content.append(mapText("strong",null,(i+1)+". "+p.n),document.createElement("br"),mapLink("開啟 Google Maps ↗",mapsUrl(p.q)));
     if(p.approximate)content.append(mapText("div","meta","區域示意，確切停點待確認"));
     if(d.mapMeals[id])content.append(mapText("div","meta",d.mapMeals[id]));
+    if(id==="pullman"&&d.lateFood)d.lateFood.forEach(food=>content.append(document.createElement("br"),mapLink(food.n,mapsUrl(food.q))));
     if(d.foodOption&&id==="spice")content.append(document.createElement("br"),mapLink(HAMDI.n,mapsUrl(HAMDI.q)));
     const icon=L.divIcon({className:"route-pin",html:'<span style="background:'+color+'">'+(i+1)+'</span>',iconSize:[24,24],iconAnchor:[12,12]});
     L.marker(xy(id),{icon,title:p.n,alt:p.n}).bindPopup(content).addTo(layer);
