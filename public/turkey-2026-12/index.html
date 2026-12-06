@@ -86,6 +86,15 @@ body.has-trip-day-nav{padding-bottom:72px}
 .walktips{margin-top:8px}
 .sightguide{margin-top:4px}
 
+.daily-map-card{margin:12px 0 18px}
+.daily-map-card h2{margin-top:0}
+.daily-stops{padding-left:24px;margin:12px 0;color:#30343b;line-height:1.7}
+.daily-stops li{margin:4px 0;overflow-wrap:anywhere}
+.daily-stops a{color:#17487e}
+.daily-stops .meta{margin-left:5px}
+.route-pin span{display:grid;place-items:center;width:24px;height:24px;border:2px solid white;border-radius:50%;color:white;font-size:12px;font-weight:800;box-shadow:0 1px 4px #0006}
+.d-food{background:#c2410c}
+#briefLink{display:inline-block;margin-left:6px;color:inherit}
 </style>
 </head>
 <body><main class="wrap">
@@ -103,7 +112,7 @@ body.has-trip-day-nav{padding-bottom:72px}
 </section>
 <nav class="trip-day-nav" id="tripDayNav" aria-label="行程快速導覽" hidden></nav>
 
-<div class="notice"><strong>集合已寫入正式行程。</strong>12/12 08:00 桃園第二航廈，土耳其航空（華航代理）4 號後方櫃台 → TK125。每日景點／餐宿依瘋玩客正式 PDF；公開頁不含領隊姓名、私人電話、團號、房號或訂單代號。</div>
+<div class="notice"><strong>12/12 08:00 集合｜桃園 T2。</strong>土耳其航空 4 號團體櫃台（華航代理），行前通知建議約 07:00 抵達機場。TK125 11:00 起飛。<a href="#practical" id="briefLink">行前提醒</a></div>
 
 <nav class="tabs" aria-label="土耳其旅行內容" id="mainTabs">
   <button type="button" class="active" data-tab="plan">規劃行程</button>
@@ -115,9 +124,15 @@ body.has-trip-day-nav{padding-bottom:72px}
 
 <section class="panel" id="plan">
   <nav class="tabs" id="dayTabs" aria-label="每日行程" style="position:static;background:transparent;padding-top:0"></nav>
-  <div id="map"></div>
-  <p class="maphelp">示意針：住宿與當日主要景點。跨城長途為順序示意，不代表團車導航軌跡。</p>
-  <div class="legend"><span><i class="dot d-base"></i>住宿／機場</span><span><i class="dot d-place"></i>景點</span></div>
+  <div id="map" aria-label="當日路線地圖"></div>
+  <p class="maphelp">按 D1–D10 切換。數字是停靠順序，藍線是點位連線（虛線含區域示意）、灰色虛線是航段示意，不是團車實際軌跡。地圖沒載入也可點下方路線與地點。</p>
+  <div class="legend"><span><i class="dot d-base"></i>住宿／機場</span><span><i class="dot d-place"></i>景點</span><span>餐廳備案附在鄰近景點</span></div>
+  <section class="card daily-map-card" aria-labelledby="dailyMapTitle">
+    <h2 id="dailyMapTitle" class="sectiontitle">當日地圖路線</h2>
+    <div id="dailyDirections" class="links"></div>
+    <ol id="dailyStops" class="daily-stops"></ol>
+    <p id="dailyUnmapped" class="meta" hidden></p>
+  </section>
   <h2 class="sectiontitle">每日餐食</h2>
   <div class="card">
     <table class="compact meals" aria-label="十日餐食總覽">
@@ -138,7 +153,7 @@ body.has-trip-day-nav{padding-bottom:72px}
         <tr><td>D10 12/21</td><td>機上</td><td>行程未註明</td><td>行程未註明</td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-top:10px">實際用餐以現場與說明會為準。自費「土耳其之夜」非正餐，未列入本表。</p>
+    <p class="small" style="margin-top:10px">團膳只列旅行社提供的餐型；民宿／飯店內用隨住宿點標示，未公布店名的團餐不另外插點。D9 自理午餐另列備案；自費「土耳其之夜」不當正餐。</p>
   </div>
   <div id="dayContent"></div>
   <h2 class="sectiontitle">跨城示意</h2>
@@ -152,6 +167,17 @@ body.has-trip-day-nav{padding-bottom:72px}
 
 
 <section class="panel" id="practical" hidden>
+  <h2 class="sectiontitle">行前通知｜這趟特別要帶</h2>
+  <div class="card">
+    <ul class="why" style="margin:0;padding-left:18px">
+      <li><strong>厚羽絨、分層穿搭、防滑鞋：</strong>行前通知估約 −1～10°C；熱氣球是清晨，保暖、防曬、護唇都要顧。</li>
+      <li><strong>番紅花城民宿過夜包：</strong>民宿無電梯，大行李箱不能帶進入住處；先裝好一晚的換洗衣物、盥洗和個人用品。</li>
+      <li><strong>兩個容易漏帶的：</strong>凱莫爾陵寢通知要求背包 A4 大小以內，較大請寄存；住溫泉飯店想泡湯要帶泳衣、泳帽。</li>
+      <li><strong>現金與刷卡：</strong>行前通知建議備 2009 年後新版美元或歐元，到當地換里拉；另帶 Visa 或 Mastercard 備用。</li>
+      <li><strong>車上與用餐：</strong>行前通知說每日車上發一瓶水、團餐通常四人一桌一大瓶水；不夠自行購買，可自備簡單零食。</li>
+    </ul>
+    <p class="meta">依本團行前通知整理，現場安排仍以旅行社公告為準。公開頁不放私人聯絡資料或通知原圖。</p>
+  </div>
   <h2 class="sectiontitle">時差・天氣・穿衣</h2>
   <div class="card">
     <p>時差：土耳其比台灣<strong>慢 5 小時</strong>。12 月中旬多年平均（Open-Meteo Historical API，<strong>2019-01-01～2025-12-31</strong> 逐日資料，取<strong>12/12–12/20</strong>各年平均日最低／日最高，時區 Europe/Istanbul）：伊斯坦堡（41.01°N,28.98°E）約 <strong>6.3–12.1°C</strong>；戈雷梅／卡帕（38.64°N,34.83°E）約 <strong>-0.6–8.7°C</strong>（極端低溫曾至約 <strong>-6°C</strong>）；孔亞（37.87°N,32.49°E）約 <strong>0.9–9.4°C</strong>；棉堡（37.91°N,29.12°E）約 <strong>5.8–14.1°C</strong>；庫薩達西（37.86°N,27.26°E）約 <strong>9.7–16.0°C</strong>。卡帕請備<strong>洋蔥式穿法、圍巾／毛帽</strong>；石灰岩步道需防滑鞋。</p>
@@ -162,10 +188,10 @@ body.has-trip-day-nav{padding-bottom:72px}
     <ul class="why" style="margin:0;padding-left:18px;color:#555">
       <li>護照效期須自<strong>返國日起尚有六個月以上</strong></li>
       <li>小費預算 <strong>USD 120／人</strong>（全程）；床頭小費約每房 USD 1、行李每件約 USD 1</li>
-      <li>託運參考：直飛約 <strong>30 kg</strong>、手提約 <strong>8 kg</strong>（以航空公司公告為準）</li>
+      <li>行前通知：託運 <strong>30 kg（不限件數）</strong>、手提 <strong>1 件、8 kg</strong>；尺寸與限帶物品以航空公司及機場規定為準</li>
       <li>飯店<strong>無</strong>牙膏／牙刷／拖鞋／熱水壺；有洗髮精／沐浴乳／吹風機 → 請自備</li>
       <li>電壓 <strong>220–240V</strong>、兩圓腳插座；團含每人一個歐規轉接頭</li>
-      <li>番紅花城民宿：石板古街、可能需<strong>過夜小包</strong>轉運；無空調；房型抽籤或民宿安排</li>
+      <li>番紅花城民宿：石板古街，無電梯且不帶大行李箱入住，請備<strong>過夜小包</strong>；房型抽籤或民宿安排</li>
       <li>清真寺：勿穿短褲／短裙／露肩；女性需準備頭巾類遮蓋；易穿脫的鞋</li>
       <li>棉堡石灰棚須<strong>脫鞋</strong>步行，地面較滑</li>
       <li>出發前有線上說明會（日期／連結由旅行社通知，此處不臆造）</li>
@@ -174,7 +200,7 @@ body.has-trip-day-nav{padding-bottom:72px}
   <h2 class="sectiontitle">證件・支付・電源</h2>
   <div class="card">
     <div class="detailgrid">
-      <div class="detailmini"><b>護照</b>返國日起效期 ≥ 6 個月。團體座位由航空公司安排，通常無法事先選位。</div>
+      <div class="detailmini"><b>護照</b>返國日起效期 ≥ 6 個月。團體座位由航空公司安排；如要自費選位，先向旅行社確認票號與可選條件。</div>
       <div class="detailmini"><b>支付</b>單位新里拉（TRY）。可先備美元／歐元到當地再換；觀光區部分可用卡。匯率變動大，以銀行牌告為準。</div>
       <div class="detailmini"><b>網路</b>建議 eSIM／漫遊。公開頁不列私人通訊方式。</div>
       <div class="detailmini"><b>電源</b>220–240V／兩圓腳。美髮器等大功率電器常不適用；勿帶純 110V 電棒。</div>
@@ -198,9 +224,9 @@ body.has-trip-day-nav{padding-bottom:72px}
   <div class="card">
     <p><strong>集合：</strong>2026/12/12（六）<strong>08:00</strong>　桃園國際機場第二航廈（T2）　土耳其航空（華航代理）<strong>4 號後方櫃台</strong></p>
     <p><strong>去程：</strong>土耳其航空 TK125　桃園 11:00 → 伊斯坦堡 19:10</p>
-    <p class="small">報名資料寫 10:15，已依航空公司現行時刻更新；出發前以說明會與航空公司公告為準。</p>
+    <p class="small">行前通知確認 11:00；舊報名資料的 10:15 不再作為出發依據。若有異動，以航空公司與旅行社最新通知為準。</p>
     <p><strong>回程：</strong>土耳其航空 TK124　伊斯坦堡 12/20 17:15 → 桃園 12/21 08:45</p>
-    <p class="small">起飛前請預留約三小時抵達櫃台緩衝。以旅行社／航空公司出發前通知為準；團體機票通常無法累計里程、無法事先選位。</p>
+    <p class="small">集合是 08:00，行前通知另建議約 07:00 到機場。團體座位不請地勤代選；如要自費預選，先向旅行社索取票號，再到土航網站或 App 確認是否可選。</p>
   </div>
   <div class="card">
     <p><strong>小費：</strong>領隊／導遊／司機建議每日 USD 12 × 10 日＝<strong>USD 120／人</strong>（團費不含）。</p>
@@ -260,6 +286,7 @@ body.has-trip-day-nav{padding-bottom:72px}
     <p><strong>2026/11/24</strong>：v3 升級—景點在地歷史主題、想再了解外連、Wikimedia 風景圖馬賽克；維持地圖／日次／底部導覽。</p>
     <p><strong>2026/12/03</strong>：副標補「同行待確認」；規劃行程加十日「每日餐食」簡表並對齊卡片 meta；旅行「今天」／頁頂狀態改 Europe/Istanbul。</p>
     <p><strong>2026/12/03</strong>：依報名版 PDF，熱氣球改團費贈送（價值約 NT$10,000）並補天候／資格／退費注意；自費僅留吉普車與土耳其之夜。航班時間未改。</p>
+    <p><strong>2026/12/06</strong>：依行前通知更新集合、行李與裝備；增加十日編號路線及分段導航，飯店內用與自理餐廳備案分開。</p>
   </div>
 </section>
 </main>
@@ -274,31 +301,31 @@ body.has-trip-day-nav{padding-bottom:72px}
 <script>
 const P={
   tpe:{n:"桃園國際機場 T2",lat:25.0797,lng:121.2342,k:"base",q:"Taoyuan Airport Terminal 2"},
-  pullman:{n:"住宿｜Pullman Istanbul Hotel",lat:41.0016,lng:28.8138,k:"base",q:"Pullman Istanbul Hotel"},
+  pullman:{n:"住宿｜Pullman Istanbul Hotel",lat:41.005832,lng:28.812734,k:"base",q:"Pullman Istanbul Hotel & Convention Center Bahcelievler Istanbul"},
   hagia:{n:"聖索菲亞（下車拍照）",lat:41.0086,lng:28.9802,k:"place",q:"Hagia Sophia Istanbul"},
   blue:{n:"藍色清真寺",lat:41.0054,lng:28.9768,k:"place",q:"Blue Mosque Istanbul"},
-  hidirlikHotel:{n:"住宿｜Hidirlik Konaklari",lat:41.2458,lng:32.6831,k:"base",q:"Hidirlik Konaklari Safranbolu"},
-  hidirlik:{n:"希德爾立克山丘",lat:41.2495,lng:32.6945,k:"place",q:"Hidirlik Hill Safranbolu"},
+  hidirlikHotel:{n:"住宿｜Hıdırlık Konakları",lat:41.243259,lng:32.696129,k:"base",q:"Hidirlik Konaklari Musalla Safranbolu"},
+  hidirlik:{n:"希德爾立克山丘",lat:41.2437,lng:32.6949,k:"place",q:"Hidirlik Seyir Tepesi Safranbolu"},
   anitkabir:{n:"凱莫爾陵寢紀念館",lat:39.9250,lng:32.8369,k:"place",q:"Anitkabir Ankara"},
-  tuz:{n:"鹽湖",lat:38.75,lng:33.35,k:"place",q:"Lake Tuz Turkey"},
-  perissia:{n:"住宿｜Perissia Hotel",lat:38.631,lng:34.912,k:"base",q:"Perissia Hotel Cappadocia"},
-  fairy:{n:"奇岩怪石／妖精煙囪",lat:38.643,lng:34.828,k:"place",q:"Goreme Cappadocia"},
+  tuz:{n:"鹽湖（湖區示意）",lat:38.75,lng:33.35,k:"place",q:"Tuz Gölü Turkey",approximate:true},
+  perissia:{n:"住宿｜Perissia Hotel",lat:38.63407,lng:34.93008,k:"base",q:"Perissia Hotel & Convention Center Urgup Nevşehir"},
+  fairy:{n:"駱駝岩・Devrent 想像谷",lat:38.67277,lng:34.88637,k:"place",q:"Devrent Vadisi Camel Rock Avanos"},
   uchisar:{n:"卡亞瑟希爾岩城",lat:38.6314,lng:34.8074,k:"place",q:"Uchisar Castle Cappadocia"},
-  sisters:{n:"三姊妹岩",lat:38.6435,lng:34.835,k:"place",q:"Three Sisters Fairy Chimneys Cappadocia"},
+  sisters:{n:"三姊妹岩・Üç Güzeller",lat:38.63558,lng:34.89069,k:"place",q:"Üç Güzeller Peri Bacaları Ürgüp"},
   sultanhani:{n:"古驛站",lat:38.247,lng:33.546,k:"place",q:"Sultanhani Caravanserai"},
   sille:{n:"錫萊村",lat:37.933,lng:32.432,k:"place",q:"Sille Konya"},
   mevlana:{n:"梅夫拉納博物館",lat:37.8707,lng:32.5045,k:"place",q:"Mevlana Museum Konya"},
   bayir:{n:"住宿｜Bayir Diamond Hotel",lat:37.874,lng:32.492,k:"base",q:"Bayir Diamond Hotel Konya"},
   pamukkale:{n:"棉堡",lat:37.9137,lng:29.1187,k:"place",q:"Pamukkale Turkey"},
   hierapolis:{n:"希拉波里斯",lat:37.926,lng:29.126,k:"place",q:"Hierapolis Pamukkale"},
-  pamThermal:{n:"住宿｜Pam Thermal Hotel",lat:37.920,lng:29.125,k:"base",q:"Pam Thermal Hotel Pamukkale"},
+  pamThermal:{n:"住宿｜Pam Thermal Hotel",lat:37.96263,lng:29.10735,k:"base",q:"Pam Thermal Hotel Karahayit Denizli"},
   ephesus:{n:"艾菲索斯古城",lat:37.9397,lng:27.3417,k:"place",q:"Ephesus Turkey"},
-  belish:{n:"住宿｜Grand Belish Resort & Spa",lat:37.837,lng:27.256,k:"base",q:"Grand Belish Resort Kusadasi"},
-  izmirClock:{n:"伊茲密爾鐘樓",lat:38.4192,lng:27.1287,k:"place",q:"Izmir Clock Tower"},
-  asansor:{n:"阿珊索爾塔",lat:38.4089,lng:27.1365,k:"place",q:"Asansor Izmir"},
+  belish:{n:"住宿｜Grand Belish Resort & Spa",lat:37.7639,lng:27.2614,k:"base",q:"Grand Belish Hotel Davutlar Kuşadası"},
+  izmirClock:{n:"伊茲密爾鐘樓",lat:38.41888,lng:27.1287,k:"place",q:"İzmir Saat Kulesi Konak"},
+  asansor:{n:"阿珊索爾塔・歷史電梯",lat:38.4088,lng:27.11749,k:"place",q:"Tarihi Asansör Karataş İzmir"},
   ulu:{n:"布爾薩大清真寺",lat:40.1838,lng:29.0616,k:"place",q:"Ulu Camii Bursa"},
-  baia:{n:"住宿｜Hotel Baia Bursa",lat:40.195,lng:29.065,k:"base",q:"Hotel Baia Bursa"},
-  bosphorus:{n:"博斯普魯斯遊船",lat:41.035,lng:29.005,k:"place",q:"Bosphorus Cruise Istanbul"},
+  baia:{n:"住宿｜Hotel Baia Bursa",lat:40.26333,lng:29.05873,k:"base",q:"Baia Bursa Hotel Yeni Yalova Yolu Osmangazi"},
+  bosphorus:{n:"博斯普魯斯遊船（區域示意）",lat:41.0222,lng:28.9756,k:"place",q:"Eminönü Pier Istanbul", approximate:true},
   spice:{n:"香料市集（下車拍照）",lat:41.0165,lng:28.9706,k:"place",q:"Spice Bazaar Istanbul"},
   ist:{n:"伊斯坦堡機場",lat:41.2753,lng:28.7519,k:"base",q:"Istanbul Airport IST"}
 };
@@ -307,11 +334,15 @@ const days=[
 {
   id:"d1",date:"2026-12-12",shortLabel:"D1",label:"D1 12/12",title:"桃園 → 伊斯坦堡",
   route:["T2 08:00 集合","TK125","Pullman Istanbul"],
-  pins:["tpe","pullman"],
+  pins:["tpe","ist","pullman"],
+  drive:["ist","pullman"],
+  mapMeals:{"pullman":"首晚住宿，行程未含晚餐"},
+  unmapped:[],
+  flights:[["tpe","ist"]],
   free:"長途直飛約 12–13 小時；落地後進房休息為主。",
   cards:[
     {n:"1",t:"集合＋TK125 桃園 → 伊斯坦堡",w:"08:00 桃園 T2、土耳其航空（華航代理）4 號後方櫃台。11:00 起飛、19:10 抵達。",tags:[["機場","opt"],["集合已確認","mine"]],meta:"餐：機上／機上／無｜飛行約 12h+",maps:P.tpe.q,
-      detail:{intro:"團體座位由航空公司安排；預留起飛前約三小時緩衝。",shots:[],tips:["舒適衣物與保暖外套","貴重品手提"]}},
+      detail:{intro:"行前通知建議約 07:00 抵達機場，08:00 正式集合。",shots:[],tips:["舒適衣物與保暖外套","貴重品手提"]}},
     {n:"2",t:"Pullman Istanbul Hotel",w:"伊斯坦堡首晚。自備牙膏／牙刷／拖鞋；無熱水壺。",tags:[["住宿","mine"]],meta:"公開頁不列房號與電話",maps:P.pullman.q,
       detail:{intro:"進房休息，養精神隔日長途。",shots:[],tips:[]}}
   ]
@@ -319,8 +350,11 @@ const days=[
 {
   id:"d2",date:"2026-12-13",shortLabel:"D2",label:"D2 12/13",title:"伊斯坦堡 → 番紅花城",
   route:["聖索菲亞拍照","藍色清真寺","約 426 km","番紅花城民宿"],
-  pins:["hagia","blue","hidirlikHotel"],
-  free:"民宿在古蹟保護區；石板路可能需小包過夜行李。",
+  pins:["pullman","hagia","blue","hidirlikHotel"],
+  drive:["pullman","hagia","blue","hidirlikHotel"],
+  mapMeals:{"pullman":"飯店早餐","hidirlikHotel":"民宿晚餐"},
+  unmapped:["土耳其風味午餐：未公布店名"],
+  free:"民宿無電梯，大行李箱不帶進去；事先準備過夜小包。",
   cards:[
     {n:"1",t:"聖索菲亞（下車拍照）＋藍色清真寺（入內）",w:"聖索菲亞下車拍照；藍色清真寺入內參觀。清真寺服裝規範：勿短褲／露肩；女性需頭巾。",tags:[["景點","opt"],["服裝規範","warn"]],meta:"餐：飯店早餐／土耳其風味料理／民宿內用晚餐",maps:P.blue.q,
       places:["hagia","blue"],
@@ -333,13 +367,16 @@ const days=[
 {
   id:"d3",date:"2026-12-14",shortLabel:"D3",label:"D3 12/14",title:"番紅花城 → 安卡拉 → 鹽湖 → 卡帕多奇亞",
   route:["希德爾立克","安卡拉陵寢","鹽湖","陶瓷工坊","Perissia"],
-  pins:["hidirlik","anitkabir","tuz","perissia"],
+  pins:["hidirlikHotel","hidirlik","anitkabir","tuz","perissia"],
+  drive:["hidirlikHotel","hidirlik","anitkabir","perissia"],
+  mapMeals:{"hidirlikHotel":"民宿早餐","perissia":"飯店晚餐"},
+  unmapped:["鹽湖實際下車點待確認，導航不帶入湖心","阿瓦諾斯陶瓷工坊、烤肉風味午餐：未公布店名"],
   free:"長途日；晚上卡帕多奇亞進房休息。",
   cards:[
     {n:"1",t:"希德爾立克山丘",w:"俯瞰番紅花城全景，適合拍山城輪廓。",tags:[["景點","opt"]],meta:"餐：民宿內／土耳其烤肉風味／飯店內用晚餐",maps:P.hidirlik.q,
       places:["hidirlik"],
       detail:{intro:"登高望遠即可，勿為機位拖團。",shots:["山城全景"],tips:[]}},
-    {n:"2",t:"凱莫爾陵寢紀念館 Anitkabir",w:"安卡拉國父陵寢；需安檢，大型背包不宜。",tags:[["景點","opt"]],meta:"",maps:P.anitkabir.q,
+    {n:"2",t:"凱莫爾陵寢紀念館 Anitkabir",w:"安卡拉國父陵寢；行前通知要求背包不超過 A4，過大須寄存。",tags:[["景點","opt"]],meta:"",maps:P.anitkabir.q,
       places:["anitkabir"],
       detail:{intro:"隨身小包入內較方便。",shots:["廣場與建築線條"],tips:["安靜尊重"]}},
     {n:"3",t:"鹽湖 Lake Tuz＋陶瓷工坊 → Perissia",w:"鹽湖下車拍照；阿瓦諾斯一帶陶瓷觀光工坊入內。晚住卡帕多奇亞。",tags:[["景點","opt"],["工坊","warn"]],meta:"住宿：Perissia Hotel",maps:P.perissia.q,
@@ -350,7 +387,10 @@ const days=[
 {
   id:"d4",date:"2026-12-15",shortLabel:"D4",label:"D4 12/15",title:"卡帕多奇亞全日",
   route:["奇岩怪石","岩城","三姊妹","地毯工廠"],
-  pins:["fairy","uchisar","sisters","perissia"],
+  pins:["perissia","fairy","uchisar","sisters"],
+  drive:["perissia","fairy","uchisar","sisters","perissia"],
+  mapMeals:{"perissia":"飯店早餐、晚餐；當晚連泊"},
+  unmapped:["熱氣球起飛點、獵人谷／其他奇岩的實際停點依領隊安排","手工地毯工廠、陶甕料理午餐：未公布店名"],
   free:"團費贈送熱氣球若成行約凌晨起床；詳見「贈送・自費」。連泊第二晚。",
   cards:[
     {n:"1",t:"奇岩怪石（駱駝岩／烏其沙／獵人谷）",w:"風化奇岩區下車拍照；若整修可能改玫瑰谷等。",tags:[["景點","opt"]],meta:"餐：飯店早餐／土耳其陶甕料理／飯店內用晚餐",maps:P.fairy.q,
@@ -367,7 +407,10 @@ const days=[
 {
   id:"d5",date:"2026-12-16",shortLabel:"D5",label:"D5 12/16",title:"卡帕多奇亞 → 孔亞",
   route:["古驛站","錫萊村","梅夫拉納","Bayir Diamond"],
-  pins:["sultanhani","sille","mevlana","bayir"],
+  pins:["perissia","sultanhani","sille","mevlana","bayir"],
+  drive:["perissia","sultanhani","sille","mevlana","bayir"],
+  mapMeals:{"perissia":"飯店早餐","bayir":"飯店晚餐"},
+  unmapped:["鐵板料理＋土耳其披薩午餐：未公布店名"],
   free:"孔亞 overnight；晚上飯店為主。",
   cards:[
     {n:"1",t:"古驛站 Sultanhani",w:"塞爾柱商隊驛站；下車拍照。",tags:[["景點","opt"]],meta:"餐：飯店早餐／鐵板料理+土式披薩 PIDE／飯店內用晚餐",maps:P.sultanhani.q,
@@ -381,8 +424,11 @@ const days=[
 {
   id:"d6",date:"2026-12-17",shortLabel:"D6",label:"D6 12/17",title:"孔亞 → 棉堡",
   route:["約 405 km","棉堡","希拉波里斯","乳膠中心"],
-  pins:["pamukkale","hierapolis","pamThermal"],
-  free:"石灰棚須脫鞋；注意防滑。",
+  pins:["bayir","pamukkale","hierapolis","pamThermal"],
+  drive:["bayir","pamukkale","pamThermal"],
+  mapMeals:{"bayir":"飯店早餐","pamThermal":"飯店晚餐"},
+  unmapped:["棉堡與希拉波里斯同園區，Google 路線只取一個入口；團車入口未公布","乳膠展示中心、土耳其風味午餐：未公布店名"],
+  free:"石灰棚須脫鞋，注意防滑；回飯店想泡溫泉記得泳衣、泳帽。",
   cards:[
     {n:"1",t:"棉堡 Pamukkale＋希拉波里斯",w:"白色石灰棚與古城遺址入內參觀。",tags:[["景點","opt"],["脫鞋","warn"]],meta:"餐：飯店早餐／土耳其風味餐／飯店內用晚餐",maps:P.pamukkale.q,
       places:["pamukkale"],
@@ -395,7 +441,10 @@ const days=[
 {
   id:"d7",date:"2026-12-18",shortLabel:"D7",label:"D7 12/18",title:"棉堡 → 艾菲索斯 → 庫薩達西",
   route:["艾菲索斯","皮衣工廠","庫薩達西"],
-  pins:["ephesus","belish"],
+  pins:["pamThermal","ephesus","belish"],
+  drive:["pamThermal","ephesus","belish"],
+  mapMeals:{"pamThermal":"飯店早餐","belish":"飯店晚餐；若改住以旅行社通知為準"},
+  unmapped:["皮衣工廠、土耳其料理午餐：未公布店名"],
   free:"旺季客滿時住宿可能改伊茲密爾區域。",
   cards:[
     {n:"1",t:"艾菲索斯古城 Ephesus",w:"希臘羅馬古城遺址入內；大理石街、劇場、圖書館等。",tags:[["景點","opt"]],meta:"餐：飯店早餐／土耳其料理／飯店內用晚餐",maps:P.ephesus.q,
@@ -409,7 +458,10 @@ const days=[
 {
   id:"d8",date:"2026-12-19",shortLabel:"D8",label:"D8 12/19",title:"庫薩達西 → 伊茲密爾 → 布爾薩",
   route:["鐘樓","Asansor","約 349 km","布爾薩大清真寺"],
-  pins:["izmirClock","asansor","ulu","baia"],
+  pins:["belish","izmirClock","asansor","ulu","baia"],
+  drive:["belish","izmirClock","asansor","ulu","baia"],
+  mapMeals:{"belish":"飯店早餐","baia":"飯店晚餐"},
+  unmapped:["土式風味午餐：未公布店名"],
   free:"又一日長途；晚上布爾薩飯店休息。",
   cards:[
     {n:"1",t:"伊茲密爾鐘樓＋阿珊索爾塔",w:"鐘樓下車拍照；Asansor 百年電梯入內登高看海港。",tags:[["景點","opt"]],meta:"餐：飯店早餐／土式風味料理／飯店內用晚餐",maps:P.asansor.q,
@@ -423,7 +475,11 @@ const days=[
 {
   id:"d9",date:"2026-12-20",shortLabel:"D9",label:"D9 12/20",title:"布爾薩 → 伊斯坦堡 → 機場",
   route:["博斯普魯斯包船","香料市集拍照","TK124"],
-  pins:["bosphorus","spice","ist"],
+  pins:["baia","bosphorus","spice","ist"],
+  drive:["baia","spice","ist"],
+  mapMeals:{"baia":"飯店早餐"},
+  unmapped:["包船碼頭未公布，地圖只標 Eminönü 一帶示意，不當集合點"],
+  foodOption:true,
   free:"午餐方便遊玩、敬請自理；午後往機場辦理登機。夜宿機上。",
   cards:[
     {n:"1",t:"博斯普魯斯海峽遊船（整團包船）",w:"團標示整團包船，不另售自費、不擠公共船。",tags:[["景點","opt"],["團含","mine"]],meta:"餐：飯店早餐／方便遊玩，敬請自理／機上",maps:P.bosphorus.q,
@@ -438,6 +494,9 @@ const days=[
   id:"d10",date:"2026-12-21",shortLabel:"D10",label:"D10 12/21",title:"抵達桃園",
   route:["TK124 落地","桃園"],
   pins:["tpe"],
+  drive:[],
+  mapMeals:{},
+  unmapped:[],
   free:"機上早餐；午／晚行程未註明。出關後各自回家。",
   cards:[
     {n:"1",t:"桃園國際機場",w:"08:45 抵達。期待下次旅程。",tags:[["機場","opt"]],meta:"餐：機上／行程未註明／行程未註明",maps:P.tpe.q,
@@ -506,22 +565,86 @@ function appendLearnLinks(parent, links){
 
 let map,layer;
 function ensureMap(){
-  if(map)return;
+  if(map)return true;
+  if(!window.L){
+    const div=document.getElementById("map");
+    div.hidden=true;
+    return false;
+  }
   map=L.map("map",{scrollWheelZoom:false});
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
   layer=L.layerGroup().addTo(map);
+  return true;
 }
-function color(k){return k==="base"?"#166534":k==="food"?"#c2410c":"#2563eb"}
-function showPins(keys){
-  ensureMap();layer.clearLayers();
-  const latlngs=[];
-  keys.forEach(id=>{
-    const p=P[id];if(!p)return;
-    const m=L.circleMarker([p.lat,p.lng],{radius:8,color:"#fff",weight:2,fillColor:color(p.k),fillOpacity:.95});
-    m.bindPopup("<strong>"+p.n+"</strong><br><a target=_blank rel=noopener href=\""+mapsUrl(p.q)+"\">Google Maps ↗</a>");
-    m.addTo(layer);latlngs.push([p.lat,p.lng]);
+function mapLink(label,href){
+  const a=document.createElement("a");
+  a.href=href;a.target="_blank";a.rel="noopener";a.textContent=label;
+  return a;
+}
+function mapText(tag,css,label){
+  const e=document.createElement(tag);
+  if(css)e.className=css;
+  e.textContent=label;
+  return e;
+}
+function rgbaForStop(k){return k==="base"?"#166534":k==="food"?"#c2410c":"#2563eb"}
+function driveChunks(ids){
+  const parts=[];
+  for(let i=0;i<ids.length-1;i+=4)parts.push(ids.slice(i,i+5));
+  return parts;
+}
+function dirUrl(part){
+  const params=new URLSearchParams({
+    api:"1",origin:P[part[0]].q,destination:P[part[part.length-1]].q,travelmode:"driving"
   });
-  if(latlngs.length)map.fitBounds(latlngs,{padding:[36,36],maxZoom:11});
+  if(part.length>2)params.set("waypoints",part.slice(1,-1).map(k=>P[k].q).join("|"));
+  return "https://www.google.com/maps/dir/?"+params.toString();
+}
+const HAMDI={n:"Hamdi Restaurant（Eminönü）｜D9 自理午餐備案",q:"Hamdi Restaurant Eminönü Kalçın Sokak No 11 Istanbul",site:"https://hamdi.com.tr/"};
+function renderDailyMap(d){
+  const title=document.getElementById("dailyMapTitle"),list=document.getElementById("dailyStops"),links=document.getElementById("dailyDirections"),pending=document.getElementById("dailyUnmapped");
+  title.textContent=d.label+"｜地圖路線";
+  list.replaceChildren();links.replaceChildren();
+  const legs=driveChunks(d.drive);
+  legs.forEach((part,i)=>links.append(mapLink("Google Maps "+(legs.length>1?"第 "+(i+1)+" 段":"陸路") + " ↗",dirUrl(part))));
+  d.pins.forEach(id=>{
+    const p=P[id];const li=document.createElement("li");
+    li.append(mapLink(p.n,mapsUrl(p.q)));
+    const note=d.mapMeals[id]||(p.approximate?"確切停靠點待確認":"");
+    if(note)li.append(mapText("span","meta","｜"+note));
+    list.append(li);
+  });
+  const notes=d.unmapped.slice();
+  if(d.foodOption){
+    const box=document.createElement("div");box.className="meta";
+    box.append(mapLink(HAMDI.n,mapsUrl(HAMDI.q)),document.createTextNode(" · "),mapLink("店家官網 ↗",HAMDI.site));
+    const index=d.pins.indexOf("spice");
+    if(index>=0)list.children[index].append(box);
+    notes.push("Hamdi 位於香料市集旁，並非團餐、未代訂；若停留短，先顧集合和赴機場");
+  }
+  pending.hidden=notes.length===0;
+  pending.textContent=notes.length?"待確認或備案｜"+notes.join("；"):"";
+  if(!ensureMap())return;
+  layer.clearLayers();
+  const xy=id=>[P[id].lat,P[id].lng];
+  // Show the stop sequence, not Google or coach GPS geometry. D1 separates the flight from ground travel.
+  const line=d.id==="d1"?d.drive:d.pins;
+  if(line.length>1)L.polyline(line.map(xy),{color:"#2563eb",weight:3,opacity:.76,dashArray:d.pins.some(id=>P[id].approximate)?"5 6":null,interactive:false}).addTo(layer);
+  (d.flights||[]).forEach(part=>L.polyline(part.map(xy),{color:"#64748b",weight:2,opacity:.8,dashArray:"7 8",interactive:false}).addTo(layer));
+  d.pins.forEach((id,i)=>{
+    const p=P[id];
+    const color=rgbaForStop(p.k);
+    const content=document.createElement("div");
+    content.append(mapText("strong",null,(i+1)+". "+p.n),document.createElement("br"),mapLink("開啟 Google Maps ↗",mapsUrl(p.q)));
+    if(p.approximate)content.append(mapText("div","meta","區域示意，確切停點待確認"));
+    if(d.mapMeals[id])content.append(mapText("div","meta",d.mapMeals[id]));
+    if(d.foodOption&&id==="spice")content.append(document.createElement("br"),mapLink(HAMDI.n,mapsUrl(HAMDI.q)));
+    const icon=L.divIcon({className:"route-pin",html:'<span style="background:'+color+'">'+(i+1)+'</span>',iconSize:[24,24],iconAnchor:[12,12]});
+    L.marker(xy(id),{icon,title:p.n,alt:p.n}).bindPopup(content).addTo(layer);
+  });
+  if(d.pins.length)map.fitBounds(d.pins.map(xy),{padding:[30,30],maxZoom:12});
   setTimeout(()=>map.invalidateSize(),80);
 }
 
@@ -579,7 +702,7 @@ function paintTodayMarks(){
 function selectDay(i){
   document.querySelectorAll("#dayTabs button").forEach((b,idx)=>b.classList.toggle("active",idx===i));
   document.querySelectorAll(".daypanel").forEach((p,idx)=>p.classList.toggle("active",idx===i));
-  showPins(days[i].pins);
+  renderDailyMap(days[i]);
 }
 function showPlanPanel(){
   document.querySelectorAll("#mainTabs [data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="plan"));
@@ -594,6 +717,11 @@ document.querySelectorAll("#mainTabs [data-tab]").forEach(b=>b.addEventListener(
   if(b.dataset.tab==="plan")setTimeout(()=>{if(map)map.invalidateSize()},100);
 }));
 
+document.getElementById("briefLink").addEventListener("click",e=>{
+  e.preventDefault();
+  document.querySelector('#mainTabs [data-tab="practical"]').click();
+  document.getElementById("practical").scrollIntoView({block:"start"});
+});
 renderDays();
 
 (function wireTripDayNav(){
