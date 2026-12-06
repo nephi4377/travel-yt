@@ -95,6 +95,11 @@ body.has-trip-day-nav{padding-bottom:72px}
 .route-pin span{display:grid;place-items:center;width:24px;height:24px;border:2px solid white;border-radius:50%;color:white;font-size:12px;font-weight:800;box-shadow:0 1px 4px #0006}
 .d-food{background:#c2410c}
 #briefLink{display:inline-block;margin-left:6px;color:inherit}
+.trip-overview{margin:0 0 16px}
+.trip-overview h2{margin-top:0}
+.trip-overview figure{margin:10px 0 0}
+.trip-overview img{display:block;width:100%;height:auto;border-radius:12px}
+.trip-overview figcaption{margin-top:8px}
 </style>
 </head>
 <body><main class="wrap">
@@ -123,6 +128,13 @@ body.has-trip-day-nav{padding-bottom:72px}
 </nav>
 
 <section class="panel" id="plan">
+  <section class="card trip-overview" id="route-overview" aria-labelledby="routeOverviewTitle">
+    <h2 class="sectiontitle" id="routeOverviewTitle">全程路線總覽</h2>
+    <figure>
+      <a href="./turkey-road-route.png" target="_blank" rel="noopener" aria-label="開啟大圖：土耳其全程路線"><img src="./turkey-road-route.png" width="1107" height="756" alt="土耳其環線地圖，從伊斯坦堡經番紅花城、安卡拉一帶、卡帕多奇亞、孔亞、棉花堡、艾菲索斯、庫薩達西、伊茲密爾和布爾薩返回伊斯坦堡。"></a>
+      <figcaption class="maphelp">截圖顯示約 2,373 公里、28 小時車程，未含參觀、休息及塞車。僅供全程方向參考；每日停靠以團表和領隊安排為準。點圖可放大。地圖來源：<a href="https://maps.google.com/" target="_blank" rel="noopener">Google Maps</a>。</figcaption>
+    </figure>
+  </section>
   <nav class="tabs" id="dayTabs" aria-label="每日行程" style="position:static;background:transparent;padding-top:0"></nav>
   <div id="map" aria-label="當日路線地圖"></div>
   <p class="maphelp">按 D1–D10 切換。數字是停靠順序，藍線是點位連線（虛線含區域示意）、灰色虛線是航段示意，不是團車實際軌跡。地圖沒載入也可點下方路線與地點。</p>
