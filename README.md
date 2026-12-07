@@ -16,6 +16,10 @@
 - [2026/10 河內自由行](企劃/2026-10-河內/行程.md)：先讀 [迭代紀錄](企劃/2026-10-河內/迭代紀錄.md) 與 [圖資索引](企劃/2026-10-河內/圖資索引.md)；手機頁 [public/hanoi-2026-10](public/hanoi-2026-10/index.html)（[hanoi/](public/hanoi/index.html) 為轉址）。同行、住宿、餐飲與費用另見該企劃文件及 Google Sheet「旅遊想法與費用管理」。
 - [2026/09 釜山](企劃/2026-09-釜山/README.md)：手機頁 [public/busan-2026-09](public/busan-2026-09/index.html)、[地圖指南](public/busan-2026-09/map-guide/index.html)（[busan/](public/busan/index.html) 為轉址）。
 
+## 海外遊記草稿
+
+[海外遊記草稿索引](public/overseas-drafts/index.html)。只列已成稿的海外旅程；「待修」表示尚未逐篇改稿。本島遊記不匯入。
+
 ## 基本資料
 
 - [工作流程](工作流程.md)
