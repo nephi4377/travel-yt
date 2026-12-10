@@ -147,6 +147,7 @@ body.has-trip-day-nav{padding-bottom:72px}
     <p id="dailyUnmapped" class="meta" hidden></p>
   </section>
   <h2 class="sectiontitle">每日餐食</h2>
+  <p class="small"><a id="rakiGuideLink" href="#raki-guide">獅奶酒怎麼挑？看市區價格與機場免稅比較 ↗</a></p>
   <div class="card">
     <table class="compact meals" aria-label="十日餐食總覽">
       <colgroup><col class="c-date"><col class="c-meal"><col class="c-meal"><col class="c-meal"></colgroup>
@@ -200,6 +201,19 @@ body.has-trip-day-nav{padding-bottom:72px}
       <li><strong>自費另備：</strong>四輪傳動吉普車參考 US$100／人、土耳其之夜 US$70／人；兩人兩項都參加，另抓 US$340，實際金額與付款方式以領隊公告為準。</li>
     </ol>
     <p class="meta">以上是準備金額建議，不是牌告或最低消費。現鈔與備用卡分開放，隨身帶當天用量即可。</p>
+  </div>
+  <h2 class="sectiontitle" id="raki-guide" style="scroll-margin-top:76px">伴手禮｜Rakı 土耳其獅奶酒</h2>
+  <div class="card">
+    <p>拉克酒是茴香味的葡萄烈酒，不含牛奶；加水會變成乳白色。第一次喝，可以先點一小杯配烤魚或小菜。</p>
+    <ul class="why" style="margin:0;padding-left:18px">
+      <li><strong>想帶一瓶好一點的：</strong>Tekirdağ Rakısı Altın Seri（金牌系列）。有橡木桶熟成的特色。市區參考價：500 mL 約 ₺1,375（約 NT$890）；700 mL 約 ₺1,770（約 NT$1,145）。</li>
+      <li><strong>想先買小瓶：</strong>經典款 Yeni Rakı 350 mL 市區參考約 ₺775（約 NT$500）。</li>
+      <li><strong>伊斯坦堡機場 IST：</strong>2026 年 5 月非官方舊價，經典款 Yeni Rakı 1 L 約 €36（約 NT$1,290）；不是金牌款，也不是當天售價。Unifree 不公開酒類價格與庫存。想買金牌小瓶，市區看到合理價格就不必等到機場。</li>
+      <li><strong>帶回台灣：</strong>市區買原封酒瓶放托運；機場免稅買則保留封袋、收據。年滿 18 歲每人自用酒類合計 1.5 L 免稅，超過須申報。</li>
+    </ul>
+    <p lang="tr"><strong>Tekirdağ Rakısı Altın Seri var mı? 50 cl ne kadar?</strong></p>
+    <p class="small">有 Tekirdağ 金牌拉克酒嗎？500 毫升多少錢？</p>
+    <p class="meta">價格與台幣換算僅供比價。<a href="https://birbirdir.com/migros-raki-fiyatlari/" target="_blank" rel="noopener">金牌市區參考價</a> · <a href="https://tekelfiyatlari.com/marka/yeni-raki" target="_blank" rel="noopener">經典款市區參考價</a> · <a href="https://www.karekod.org/blog/duty-free-shop-alkol-fiyatlari-2022/" target="_blank" rel="noopener">機場歷史報價</a> · <a href="https://www.unifree-shop.com/en/global/faq-general" target="_blank" rel="noopener">Unifree 官網</a> · <a href="https://web.customs.gov.tw/singlehtml/40?cntId=2be1648e007e429a929576dd7744ad0b" target="_blank" rel="noopener">台灣海關</a></p>
   </div>
   <h2 class="sectiontitle">時差・天氣・穿衣</h2>
   <div class="card">
@@ -763,10 +777,21 @@ document.getElementById("briefLink").addEventListener("click",e=>{
   document.getElementById("practical").scrollIntoView({block:"start"});
 });
 renderDays();
-if(location.hash==="#cash-guide"){
+function openPracticalAnchor(id){
   document.querySelector('#mainTabs [data-tab="practical"]').click();
-  document.getElementById("cash-guide").scrollIntoView({block:"start"});
+  document.getElementById(id).scrollIntoView({block:"start"});
 }
+function followPracticalHash(){
+  const id=location.hash.slice(1);
+  if(id==="cash-guide"||id==="raki-guide")openPracticalAnchor(id);
+}
+document.getElementById("rakiGuideLink").addEventListener("click",e=>{
+  e.preventDefault();
+  history.pushState(null,"","#raki-guide");
+  openPracticalAnchor("raki-guide");
+});
+window.addEventListener("hashchange",followPracticalHash);
+followPracticalHash();
 
 (function wireTripDayNav(){
   const nav=document.getElementById("tripDayNav");
