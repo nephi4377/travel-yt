@@ -169,6 +169,18 @@ body.has-trip-day-nav{padding-bottom:72px}
     </table>
     <p class="small" style="margin-top:10px">團膳只列旅行社提供的餐型；民宿／飯店內用隨住宿點標示，未公布店名的團餐不另外插點。D9 自理午餐另列備案；自費「土耳其之夜」不當正餐。</p>
   </div>
+  <template id="d2-notes-template">
+    <article class="card" id="d2-notes" style="scroll-margin-top:76px">
+      <h3>12/13｜旅行記錄</h3>
+      <p class="meta">D2 實際走訪與船上所見</p>
+      <h4>藍色清真寺｜抬頭看圓頂</h4>
+      <p class="why">聖索菲亞對面的蘇丹艾哈邁德清真寺，以伊茲尼克藍綠磁磚和六座宣禮塔聞名。抬頭看，半圓頂層層展開，四根被稱為「象腳」的巨柱撐起上方空間。<a href="https://goturkiye.com/istanbul/the-imperial-ottoman-heritage" target="_blank" rel="noopener">土耳其官方旅遊介紹</a></p>
+      <h4>博斯普魯斯海峽｜從水上看奇拉安宮</h4>
+      <p class="why">遊船經過歐洲岸的奇拉安宮。這座鄂圖曼宮殿於 1871 年落成，1910 年遭遇大火，修復後於 1991 年以凱賓斯基飯店重新開放。<a href="https://www.kempinski.com/en/travelling-in-style/palaces-in-istanbul-a-palatial-history" target="_blank" rel="noopener">奇拉安宮沿革</a></p>
+      <h4>少女塔｜海峽口的小島</h4>
+      <p class="why">從船上望見亞洲岸外的少女塔。它曾是瞭望塔、燈塔與隔離站，2023 年修復後以博物館重新開放。公主被藏在島上、最後仍被水果籃裡的蛇咬到，是當地流傳的故事。<a href="https://goturkiye.com/branding/press-releases/istanbuls-landmark-maidens-tower-reopens" target="_blank" rel="noopener">少女塔沿革</a></p>
+    </article>
+  </template>
   <template id="arrival-kit-template">
     <article class="card" id="arrival-kit" style="scroll-margin-top:76px">
       <h3>第一晚補給｜Pullman Istanbul 附近</h3>
@@ -769,7 +781,7 @@ function renderDays(){
       }
       row.append(grow);card.append(row);panel.append(card);
     });
-    const extraTemplate=d.id==="d1"?"arrival-kit-template":d.id==="d9"?"return-lounge-template":null;
+    const extraTemplate=d.id==="d1"?"arrival-kit-template":d.id==="d2"?"d2-notes-template":d.id==="d9"?"return-lounge-template":null;
     if(extraTemplate)panel.append(document.getElementById(extraTemplate).content.cloneNode(true));
     if(d.free){
       const foot=el("article","card");
@@ -821,7 +833,7 @@ function openPracticalAnchor(id){
 function followPracticalHash(){
   const id=location.hash.slice(1);
   if(id==="cash-guide"||id==="raki-guide")openPracticalAnchor(id);
-  const targetDay=id==="arrival-kit"?"d1":id==="return-lounge"?"d9":null;
+  const targetDay=id==="arrival-kit"?"d1":id==="d2-notes"?"d2":id==="return-lounge"?"d9":null;
   if(targetDay){
     const index=days.findIndex(day=>day.id===targetDay);
     if(index>=0){showPlanPanel();selectDay(index);document.getElementById(id)?.scrollIntoView({block:"start"});}
