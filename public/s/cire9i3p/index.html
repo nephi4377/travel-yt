@@ -216,6 +216,15 @@ button{font:inherit}
 .media-grid-4 img{height:min(28vw, 200px)}
 .media-grid-2 figcaption,.media-grid-3 figcaption,.media-grid-4 figcaption{padding:0 2px}
 
+/* Keep the full frame: landscape couple faces and salt-lake reflections must not be cropped. */
+.media-uncrop.media-grid-2 img,
+.media-uncrop.media-grid-3 img{
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
 .media-people.media-grid-2 img,
 .media-people.media-grid-3 img{
   height:auto;
@@ -250,6 +259,12 @@ body.lb-lock{overflow:hidden}
   }
   .media-grid-4{grid-template-columns:1fr 1fr}
   .media-grid-2 img{height:min(48vw, 220px)}
+  .media-uncrop.media-grid-2 img{
+    height:auto;
+    aspect-ratio:auto;
+    object-fit:contain;
+    object-position:center;
+  }
   .media-people.media-grid-2 img{
     height:auto;
     aspect-ratio:4 / 5;
@@ -332,9 +347,10 @@ body.lb-lock{overflow:hidden}
 <p>中午到安卡拉，先參觀凱末爾陵寢，再吃午餐。這個順序讓我有點尷尬：早餐吃得少，肚子餓，天氣又冷，早知道剛才在休息站先買點東西。陵寢本身很壯觀：榮譽大廳裡的石棺、格窗灑下的光影、金紅色天花板、站得筆直的儀隊衛兵。站在高處往下看，安卡拉其實也很繁華。</p>
 <aside class="note"><strong>歷史小註：</strong> 凱末爾陵寢（Anıtkabir）是土耳其共和國國父凱末爾的陵墓，1944 年動工，1953 年完工，同年 11 月 10 日啟用。</aside>
 <p>博物館裡，我看到一張蔣中正贈給凱末爾的簽名照，很好奇為什麼要送人家簽名照。在土耳其看到熟悉的中文字，實在很新奇。我們在園區咖啡廳分吃一個 simit 芝麻圈配咖啡，芝麻圈還不錯，先把肚子安撫下來。</p>
-<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-01.jpg" data-alt="凱末爾陵寢與國旗" aria-label="放大：凱末爾陵寢與國旗"><img src="photos/d3-ankara-01.jpg" alt="凱末爾陵寢與國旗" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>凱末爾陵寢與國旗</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-02.jpg" data-alt="夫妻在凱末爾陵寢前合照" aria-label="放大：夫妻在凱末爾陵寢前合照"><img src="photos/d3-ankara-02.jpg" alt="夫妻在凱末爾陵寢前合照" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>夫妻在凱末爾陵寢前合照</figcaption></figure></div>
+<div class="media media-grid-2 media-uncrop"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-01.jpg" data-alt="凱末爾陵寢與國旗" aria-label="放大：凱末爾陵寢與國旗"><img src="photos/d3-ankara-01.jpg" alt="凱末爾陵寢與國旗" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>凱末爾陵寢與國旗</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-02.jpg" data-alt="夫妻在凱末爾陵寢前合照" aria-label="放大：夫妻在凱末爾陵寢前合照"><img src="photos/d3-ankara-02.jpg" alt="夫妻在凱末爾陵寢前合照" width="1600" height="1200" loading="lazy" decoding="async"></button><figcaption>夫妻在凱末爾陵寢前合照</figcaption></figure></div>
 <p>下午經過鹽湖 Tuz Gölü，行程只停二十分鐘左右。沒想到土耳其這麼有名的天空之鏡，竟然就在一個休息站旁邊。鹽湖是土耳其第二大湖，也是世界上數一數二大的高鹽度湖。冬天的湖邊是淺水加泥，水面平得像鏡子，天空整個倒映下來。大家站在石頭上拍照，免得鞋子沾到鹽和泥。老婆倒影那張最好看。</p>
-<div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-01.jpg" data-alt="鹽湖天空之鏡，老婆的倒影" aria-label="放大：鹽湖天空之鏡，老婆的倒影"><img src="photos/d3-saltlake-01.jpg" alt="鹽湖天空之鏡，老婆的倒影" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>鹽湖天空之鏡，老婆的倒影</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-02.jpg" data-alt="老婆走在鹽湖鏡面上" aria-label="放大：老婆走在鹽湖鏡面上"><img src="photos/d3-saltlake-02.jpg" alt="老婆走在鹽湖鏡面上" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>老婆走在鹽湖鏡面上</figcaption></figure></div>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-01.jpg" data-alt="鹽湖天空之鏡大景，雲層倒映在淺水上" aria-label="放大：鹽湖天空之鏡大景，雲層倒映在淺水上"><img src="photos/d3-saltlake-01.jpg" alt="鹽湖天空之鏡大景，雲層倒映在淺水上" width="1600" height="1200" loading="lazy" decoding="async"></button><figcaption>鹽湖天空之鏡大景，雲層倒映在淺水上</figcaption></figure></div>
+<div class="media media-grid-2 media-uncrop"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-02.jpg" data-alt="鹽湖天空之鏡，老婆的倒影" aria-label="放大：鹽湖天空之鏡，老婆的倒影"><img src="photos/d3-saltlake-02.jpg" alt="鹽湖天空之鏡，老婆的倒影" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>鹽湖天空之鏡，老婆的倒影</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-03.jpg" data-alt="鹽湖淺水鏡面，舉手遮陽的倒影" aria-label="放大：鹽湖淺水鏡面，舉手遮陽的倒影"><img src="photos/d3-saltlake-03.jpg" alt="鹽湖淺水鏡面，舉手遮陽的倒影" width="1600" height="1200" loading="lazy" decoding="async"></button><figcaption>鹽湖淺水鏡面，舉手遮陽的倒影</figcaption></figure></div>
 <p>之後再拉車約一百八十公里到卡帕多奇亞，晚上住在 Ürgüp。這趟沒有住洞穴飯店，奇岩和地下城都是白天去看。兩天車程加起來已經很可觀。土耳其真的很大，景點和景點之間不是「順路」，是認真在移動。</p>
 </section>
 <section class="day"><h2 id="day-4">第四天｜12/15　卡帕多奇亞：霧裡的石頭城市</h2>
