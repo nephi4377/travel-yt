@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>土耳其遊記 2026.12</title>
+<style>
+
+:root{
+  --paper:#f7f3ec;
+  --paper-deep:#efe8dc;
+  --ink:#1c1916;
+  --muted:#6b655e;
+  --line:#ddd6cb;
+  --ivory:#f6f1e8;
+  --serif:"Songti TC","Songti SC","Noto Serif CJK TC","Source Han Serif TC","Hiragino Mincho ProN","PMingLiU",Georgia,serif;
+  --sans:"PingFang TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei","Hiragino Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  --measure:38rem;
+  --measure-wide:48rem;
+  --nav-h:2.75rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.page-travelogue{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17.5px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;background:#e8e2d6}
+.fig img,.hero-media img{width:100%;height:auto}
+button{font:inherit}
+
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  background:transparent;
+  transition:background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+}
+.site-nav.is-solid{
+  background:rgba(247,243,236,.92);
+  backdrop-filter:blur(8px);
+  box-shadow:0 1px 0 var(--line);
+}
+.site-nav nav{
+  display:flex;gap:1.1rem;padding:0 1rem;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  width:100%;max-width:56rem;margin:0 auto;
+  scrollbar-width:none;
+}
+.site-nav nav::-webkit-scrollbar{display:none}
+.site-nav a{
+  flex:0 0 auto;
+  color:rgba(28,25,22,.55);
+  text-decoration:none;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  padding:.35rem 0;
+  border-bottom:1px solid transparent;
+  white-space:nowrap;
+}
+.site-nav.is-solid a{color:rgba(28,25,22,.62)}
+.site-nav a.is-active{
+  color:var(--ink);
+  border-bottom-color:var(--ink);
+}
+.site-nav a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+.hero{
+  position:relative;
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  min-height:92svh;
+  display:flex;
+  align-items:flex-end;
+  color:var(--ivory);
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute;inset:0;
+  border:0;padding:0;margin:0;cursor:zoom-in;
+  background:transparent;
+}
+.hero-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+}
+.hero-shade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(18,14,10,.78) 0%, rgba(18,14,10,.42) 42%, rgba(18,14,10,0) 72%);
+  pointer-events:none;
+}
+.hero-copy{
+  position:relative;z-index:1;
+  padding:0 1.25rem 3.5rem;
+  max-width:42rem;
+  width:100%;
+  margin:0 auto 0 8vw;
+}
+.hero-kicker{
+  margin:0 0 .85rem;
+  font-size:.75rem;
+  letter-spacing:.22em;
+  color:rgba(246,241,232,.82);
+}
+.hero h1{
+  margin:0 0 .75rem;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.65rem, 3.4vw, 2.35rem);
+  line-height:1.28;
+  text-shadow:0 1px 18px rgba(0,0,0,.28);
+}
+.hero-sub{
+  margin:0;
+  font-size:.88rem;
+  letter-spacing:.04em;
+  color:rgba(246,241,232,.88);
+  line-height:1.55;
+}
+
+.essay{padding:2.75rem 1.15rem 5rem}
+.lede{max-width:var(--measure);margin:0 auto 1rem}
+.lede p,.day > p{
+  margin:0 0 1.1em;
+  max-width:var(--measure);
+}
+.day{max-width:72rem;margin:0 auto;padding-top:0}
+.day > h2{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height:1.4;
+  margin:5rem auto 1.6rem;
+  max-width:var(--measure);
+  scroll-margin-top:calc(var(--nav-h) + 1rem);
+}
+#intro{scroll-margin-top:calc(var(--nav-h) + 1rem)}
+
+.pull{
+  max-width:var(--measure);
+  margin:1.6rem auto 1.8rem;
+  padding:1rem 1.15rem;
+  border-left:3px solid #b08968;
+  background:var(--paper-deep);
+  font-family:var(--serif);
+  font-size:1.05rem;
+  line-height:1.7;
+}
+.note,.spoken{
+  max-width:var(--measure);
+  margin:0 auto 1.2rem;
+  padding:.85rem 1rem;
+  background:#f3eee6;
+  border:1px solid var(--line);
+  color:#3a342e;
+  font-size:.95rem;
+  line-height:1.7;
+}
+.spoken{font-style:italic}
+.sideline{
+  max-width:var(--measure);
+  margin:0 auto 1.4rem;
+  padding:.9rem 1rem;
+  border:1px dashed #c4b49a;
+  background:#fffaf3;
+}
+.sideline-label{
+  margin:0 0 .45rem;
+  font-size:.72rem;
+  letter-spacing:.16em;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.media{margin:1.75rem auto 2.1rem}
+.media .fig{margin:0}
+.media figcaption{
+  margin:.5rem 0 0;
+  font-size:.78rem;
+  letter-spacing:.04em;
+  color:var(--muted);
+  line-height:1.5;
+}
+.fig-btn{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.fig-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.media-full{width:min(100vw, 1100px);margin-left:auto;margin-right:auto;padding:0}
+.media-full img{width:100%;height:auto}
+.media-full figcaption{max-width:var(--measure);margin-left:auto;margin-right:auto;padding:0 1.15rem;text-align:center}
+@media(min-width:900px){.media-full{width:min(92vw, 1100px)}}
+
+.media-single{max-width:var(--measure-wide)}
+.media-single .fig{max-width:var(--measure);margin:0 auto}
+.media-single img{width:100%;height:auto}
+
+.media-grid-2,.media-grid-3,.media-grid-4{
+  display:grid;gap:10px;
+  max-width:min(92vw, 960px);
+  margin-left:auto;margin-right:auto;
+}
+.media-grid-2{grid-template-columns:1fr 1fr}
+.media-grid-3{grid-template-columns:1fr 1fr 1fr}
+.media-grid-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.media-grid-2 .fig,.media-grid-3 .fig,.media-grid-4 .fig{min-width:0}
+.media-grid-2 img,.media-grid-3 img,.media-grid-4 img{
+  width:100%;height:min(42vw, 280px);object-fit:cover;
+}
+.media-grid-3 img{height:min(32vw, 240px)}
+.media-grid-4 img{height:min(28vw, 200px)}
+.media-grid-2 figcaption,.media-grid-3 figcaption,.media-grid-4 figcaption{padding:0 2px}
+
+.media-people.media-grid-2 img,
+.media-people.media-grid-3 img{
+  height:auto;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+  object-position:center top;
+}
+
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(12,10,8,.92);padding:1rem}
+.lb.is-open{display:flex}
+.lb-inner{position:relative;max-width:min(96vw,1200px);max-height:92vh;width:100%}
+.lb-inner img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.lb-cap{color:rgba(246,241,232,.85);text-align:center;font-size:.85rem;margin-top:.85rem;letter-spacing:.03em}
+.lb-close,.lb-prev,.lb-next{position:absolute;border:0;background:transparent;color:var(--ivory);cursor:pointer;padding:.5rem;font-size:1.4rem;line-height:1;opacity:.85}
+.lb-close{top:-.2rem;right:0}
+.lb-prev{left:-.25rem;top:50%;transform:translateY(-50%)}
+.lb-next{right:-.25rem;top:50%;transform:translateY(-50%)}
+.lb-close:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{outline:1px solid var(--ivory)}
+body.lb-lock{overflow:hidden}
+
+@media(max-width:899px){
+  .hero{min-height:86svh}
+  .hero-copy{margin-left:0;padding:0 1.1rem 3rem}
+  .media-grid-3{grid-template-columns:1fr 1fr}
+  .media-grid-3 .fig:last-child:nth-child(3){grid-column:1 / -1}
+  .media-grid-3 .fig:last-child:nth-child(3) img{height:min(48vw, 260px)}
+  .media-people.media-grid-3 .fig:last-child:nth-child(3) img{
+    height:auto;
+    aspect-ratio:3 / 4;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .media-grid-4{grid-template-columns:1fr 1fr}
+  .media-grid-2 img{height:min(48vw, 220px)}
+  .media-people.media-grid-2 img{
+    height:auto;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .media-grid-4 img{height:min(42vw, 200px)}
+  .media-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+}
+@media(max-width:520px){
+  body.page-travelogue{font-size:16.5px}
+  .day > h2{margin-top:4rem}
+}
+
+</style>
+</head>
+<body class="page-travelogue">
+<header class="site-nav" role="navigation" aria-label="章節">
+  <nav>
+    <a href="#intro">開場</a><a href="#day-1">Day 1</a><a href="#day-2">Day 2</a><a href="#day-3">Day 3</a><a href="#day-4">Day 4</a><a href="#day-5">Day 5</a><a href="#day-6">Day 6</a><a href="#day-7">Day 7</a><a href="#day-8">Day 8</a><a href="#day-9">Day 9</a><a href="#day-10">Day 10</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="封面">
+  <button type="button" class="hero-media" data-src="photos/d7-pamukkale-balloon-03.jpg" data-alt="日出時湖面上的熱氣球群" aria-label="放大封面">
+    <img src="photos/d7-pamukkale-balloon-03.jpg" alt="日出時湖面上的熱氣球群" width="1900" height="1425" loading="eager" fetchpriority="high" decoding="async">
+  </button>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-kicker">我和老婆的十日土耳其</p>
+    <h1>為老婆的生日出發</h1>
+    <p class="hero-sub">2026 年 12 月 12 日－12 月 21 日｜我和老婆｜伊斯坦堡・番紅花城・卡帕多奇亞・孔亞・棉堡・艾菲索斯・伊茲密爾・布爾薩</p>
+  </div>
+</section>
+
+<article class="essay">
+<section class="day"><h2 id="intro">開場：夢想沒有照劇本走</h2>
+<p class="pull">夢想沒有照劇本走：12/15 卡帕多奇亞，霧；12/18 棉堡，球飛起來了。</p>
+<p>這趟旅行，是為了老婆的生日出發的。</p>
+<p>12 月 12 日，出發那天，正好是她的生日。她一看到這個團就報名了，因為坐熱氣球一直是她夢想清單上的一項。</p>
+<p>只是夢想沒有照劇本走。12 月 15 日清晨，在卡帕多奇亞，霧大到什麼都看不見，熱氣球取消。三天後，12 月 18 日，在棉堡，天一亮，球真的飛起來了。</p>
+<p>十天裡，我們從伊斯坦堡一路往內陸走，經過番紅花城、安卡拉、卡帕多奇亞、孔亞、棉堡、艾菲索斯、伊茲密爾、布爾薩，再回到伊斯坦堡。坐了很多車，看了很多石頭、清真寺和古城。也在休息站、老市集和小商店裡，慢慢把土耳其看成一個真實生活的地方，而不是出發前想像的那個樣子。</p>
+<p>回家後我才發現，這趟刷新了我不少觀念。</p>
+</section>
+<section class="day"><h2 id="day-1">第一天｜12/12　桃園 → 伊斯坦堡：生日這天，在路上</h2>
+<p>出發日是老婆的生日。</p>
+<p>我們搭土耳其航空從桃園飛往伊斯坦堡，班機延到接近中午才起飛，晚上才抵達。長途飛行之後再拉車進市區，到飯店已經是晚上九點多。第一天沒有排什麼行程，重點就是平安抵達，把時差和長途飛行的疲倦先放下來。</p>
+<p>在機場，我們先研究了這趟很想試的獅奶酒 rakı。免稅店裡擺著好幾種：Tekirdağ Göbek、Beylerbeyi Gold、Yeni Rakı，價格和定位各不相同。當下的結論很務實：先別急著買整瓶，等進了土耳其，先在餐廳點單杯試試味道，回程再決定帶哪一瓶回家。</p>
+<p>這個決定後來證明很好。接下來幾天，我們為了 rakı 跑了休息站、雜貨店、超市和酒櫃，幾乎走出一條小小的尋酒支線。</p>
+<p>第一晚的伊斯坦堡，還只是車窗外的燈火。真正的城市，要等隔天早上才開始。</p>
+</section>
+<section class="day"><h2 id="day-2">第二天｜12/13　伊斯坦堡 → 番紅花城：坐船看過最美的城市</h2>
+<p>早上先去藍色清真寺，正式名稱是蘇丹艾哈邁德清真寺。它正對著聖索菲亞，1609 年動工、1617 年完工，主圓頂內高 43 公尺、直徑 23.5 公尺。我一走進去就被震到：真的很大，圓頂又高又寬。</p>
+<p>導遊解釋了為什麼這裡叫「藍色」清真寺：內部腰線一帶貼了兩萬多片伊茲尼克磁磚，光線從兩百多扇窗灑進來，映在磁磚上，整個空間真的泛著藍。金色書法、四根被稱為「象腳」的巨柱、仰頭才看得到的主圓頂，都讓人先安靜下來，再慢慢抬頭看。</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-01.jpg" data-alt="藍色清真寺內部，大吊燈與圓頂" aria-label="放大：藍色清真寺內部，大吊燈與圓頂"><img src="photos/d2-istanbul-01.jpg" alt="藍色清真寺內部，大吊燈與圓頂" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>藍色清真寺內部，大吊燈與圓頂</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-02.jpg" data-alt="藍色清真寺內部全景" aria-label="放大：藍色清真寺內部全景"><img src="photos/d2-istanbul-02.jpg" alt="藍色清真寺內部全景" width="1600" height="1200" loading="lazy" decoding="async"></button><figcaption>藍色清真寺內部全景</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-03.jpg" data-alt="藍色清真寺拱廊與彩繪穹頂" aria-label="放大：藍色清真寺拱廊與彩繪穹頂"><img src="photos/d2-istanbul-03.jpg" alt="藍色清真寺拱廊與彩繪穹頂" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>藍色清真寺拱廊與彩繪穹頂</figcaption></figure></div>
+<aside class="note"><strong>歷史小註：</strong> 藍色清真寺有六座宣禮塔，在當時引起爭議。相傳蘇丹原本要的是「黃金」（altın）宣禮塔，建築師聽成了「六座」（altı），而當時只有麥加的大清真寺有六座宣禮塔。</aside>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-04.jpg" data-alt="藍色清真寺外觀與尖塔" aria-label="放大：藍色清真寺外觀與尖塔"><img src="photos/d2-istanbul-04.jpg" alt="藍色清真寺外觀與尖塔" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>藍色清真寺外觀與尖塔</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-05.jpg" data-alt="夫妻在藍色清真寺前合照" aria-label="放大：夫妻在藍色清真寺前合照"><img src="photos/d2-istanbul-05.jpg" alt="夫妻在藍色清真寺前合照" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>夫妻在藍色清真寺前合照</figcaption></figure></div>
+<p>接著是博斯普魯斯遊船。船開在歐洲和亞洲之間，風很大，圍巾帽子全上了。沿岸經過奇拉安宮，也看到加拉達橋上一整排釣客，用多鉤串鉤釣竹莢魚和鯷魚，橋下賣著 balık ekmek 烤魚麵包。少女塔就站在海中央，難怪伊斯坦堡機場到處都是它的照片，它根本是這座城市的招牌。</p>
+<p>我對伊斯坦堡的評價很直接：很美，比釜山更美。我在德國漢堡、荷蘭鹿特丹都坐過船，最近去上海也坐過，但這裡是我坐船看過最美的城市。結論只有一句：值得一訪。</p>
+<div class="media media-single media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-06.jpg" data-alt="夫妻在博斯普魯斯遊船上自拍" aria-label="放大：夫妻在博斯普魯斯遊船上自拍"><img src="photos/d2-istanbul-06.jpg" alt="夫妻在博斯普魯斯遊船上自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在博斯普魯斯遊船上自拍</figcaption></figure></div>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-07.jpg" data-alt="博斯普魯斯海上看伊斯坦堡天際線" aria-label="放大：博斯普魯斯海上看伊斯坦堡天際線"><img src="photos/d2-istanbul-07.jpg" alt="博斯普魯斯海上看伊斯坦堡天際線" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>博斯普魯斯海上看伊斯坦堡天際線</figcaption></figure></div>
+<div class="media media-single"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-istanbul-08.jpg" data-alt="博斯普魯斯大橋" aria-label="放大：博斯普魯斯大橋"><img src="photos/d2-istanbul-08.jpg" alt="博斯普魯斯大橋" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>博斯普魯斯大橋</figcaption></figure></div>
+<p>下午離開伊斯坦堡，往番紅花城移動，車程一下子拉長，窗外開始出現山林。經過 Bolu 一帶時，整片山林覆著雪，霧氣瀰漫。我特別更正一下：雪是之前下的，當下其實在下雨。番紅花城那晚大約一度，隔天清晨更冷，土耳其的冬天正式登場。</p>
+<p>途中在休息站想買 rakı，才發現高速公路休息站和加油站商店依法不能賣酒，超市晚上十點後也不能賣。休息站裡倒是看了不少特產：伊茲密特的開心果龍鬚糖、鄉村湯粉、整面牆的陶鍋陶壺。我和老婆還分喝了一杯導遊推薦的 Ayran 鹹優格飲。我的感想很短：真的很鹹。</p>
+<p>傍晚抵達番紅花城，住進鄂圖曼老屋改成的民宿。導遊說，這裡大部分主食都是小麥。這句話在後面幾天一直被驗證：麵包、薄餅、芝麻圈，幾乎每餐都出現。</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-safranbolu-01.jpg" data-alt="夜色中的番紅花城老屋燈火" aria-label="放大：夜色中的番紅花城老屋燈火"><img src="photos/d2-safranbolu-01.jpg" alt="夜色中的番紅花城老屋燈火" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夜色中的番紅花城老屋燈火</figcaption></figure></div>
+<aside class="note"><strong>歷史小註：</strong> 番紅花城從十三世紀到二十世紀初鐵路通車前，一直是東西貿易路線上重要的商隊驛站，1994 年列入 UNESCO 世界遺產。城裡的老屋多半一樓石造、樓上木造。</aside>
+<p>晚上再出去夜逛老市集。石板路、木造鄂圖曼老屋、Cinci Han 驛站、溪邊老牆，店門口還有一隻白貓。老婆在老市集買了玫瑰油和玫瑰水，店家開價八百里拉、限現金，最後殺到七百五十里拉成交。觀光價是有點小貴，但她買得開心。</p>
+<p>更重要的是，民宿附近的便利商店買到了 Tekirdağ Göbek Rakı 小瓶，尋酒支線第一天就有成果。回房後倒一點、加點水，酒液慢慢變成乳白色，茴香味很重。我覺得蠻不錯。</p>
+<aside class="sideline"><p class="sideline-label">尋酒支線</p></aside>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-safranbolu-02.jpg" data-alt="尋酒支線：Göbek Rakı 與酒杯" aria-label="放大：尋酒支線：Göbek Rakı 與酒杯"><img src="photos/d2-safranbolu-02.jpg" alt="尋酒支線：Göbek Rakı 與酒杯" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>尋酒支線：Göbek Rakı 與酒杯</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-safranbolu-03.jpg" data-alt="老婆在番紅花城招牌前" aria-label="放大：老婆在番紅花城招牌前"><img src="photos/d2-safranbolu-03.jpg" alt="老婆在番紅花城招牌前" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>老婆在番紅花城招牌前</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d2-safranbolu-04.jpg" data-alt="番紅花城夜晚石板老街" aria-label="放大：番紅花城夜晚石板老街"><img src="photos/d2-safranbolu-04.jpg" alt="番紅花城夜晚石板老街" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>番紅花城夜晚石板老街</figcaption></figure></div>
+</section>
+<section class="day"><h2 id="day-3">第三天｜12/14　番紅花城 → 安卡拉 → 鹽湖 → 卡帕多奇亞：天空之鏡就在休息站旁邊</h2>
+<p>清晨先走路去希德爾立克山丘。陰天，路燈還沒熄，站在高處看整片紅瓦老屋和 Cinci Han，屋頂上還有殘雪，老婆戴著紅帽入鏡。我的感想很實在：「山丘其實沒什麼，但這裡的建築都蠻美的，居高臨下看整片紅瓦老屋。」</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-safranbolu-01.jpg" data-alt="希德爾立克山丘俯瞰紅瓦老屋" aria-label="放大：希德爾立克山丘俯瞰紅瓦老屋"><img src="photos/d3-safranbolu-01.jpg" alt="希德爾立克山丘俯瞰紅瓦老屋" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>希德爾立克山丘俯瞰紅瓦老屋</figcaption></figure></div>
+<p>白天再走一次番紅花城老城，比昨晚更美。我們在番紅花雕像前合照，走過老市集石板路、軟糖店和日晷茶園。有一家番紅花店掛著台灣國旗和凱末爾像，一隻橘貓在石牆上伸懶腰。</p>
+<p>導遊介紹這裡的建築：一樓石造、上面木造，上層往外突出，讓一樓保留通道；房子沿山坡而建，水往下流不積水，因為積水容易滋生病菌。停留時間不多，跟團就是這樣，但老城的樣子我已經記住了。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-safranbolu-02.jpg" data-alt="夫妻在番紅花城老城自拍，老婆紅帽" aria-label="放大：夫妻在番紅花城老城自拍，老婆紅帽"><img src="photos/d3-safranbolu-02.jpg" alt="夫妻在番紅花城老城自拍，老婆紅帽" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>夫妻在番紅花城老城自拍，老婆紅帽</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-safranbolu-03.jpg" data-alt="番紅花城老街與石板路" aria-label="放大：番紅花城老街與石板路"><img src="photos/d3-safranbolu-03.jpg" alt="番紅花城老街與石板路" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>番紅花城老街與石板路</figcaption></figure></div>
+<p>往安卡拉的路上，休息站旁是一整片雪松林，陽光很大，雪深及膝。我們在雪地自拍，老婆揮著手。我說：「又一個美美的休息站。」</p>
+<p>中午到安卡拉，先參觀凱末爾陵寢，再吃午餐。這個順序讓我有點尷尬：早餐吃得少，肚子餓，天氣又冷，早知道剛才在休息站先買點東西。陵寢本身很壯觀：榮譽大廳裡的石棺、格窗灑下的光影、金紅色天花板、站得筆直的儀隊衛兵。站在高處往下看，安卡拉其實也很繁華。</p>
+<aside class="note"><strong>歷史小註：</strong> 凱末爾陵寢（Anıtkabir）是土耳其共和國國父凱末爾的陵墓，1944 年動工，1953 年完工，同年 11 月 10 日啟用。</aside>
+<p>博物館裡，我看到一張蔣中正贈給凱末爾的簽名照，很好奇為什麼要送人家簽名照。在土耳其看到熟悉的中文字，實在很新奇。我們在園區咖啡廳分吃一個 simit 芝麻圈配咖啡，芝麻圈還不錯，先把肚子安撫下來。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-01.jpg" data-alt="凱末爾陵寢與國旗" aria-label="放大：凱末爾陵寢與國旗"><img src="photos/d3-ankara-01.jpg" alt="凱末爾陵寢與國旗" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>凱末爾陵寢與國旗</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-ankara-02.jpg" data-alt="夫妻在凱末爾陵寢前合照" aria-label="放大：夫妻在凱末爾陵寢前合照"><img src="photos/d3-ankara-02.jpg" alt="夫妻在凱末爾陵寢前合照" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>夫妻在凱末爾陵寢前合照</figcaption></figure></div>
+<p>下午經過鹽湖 Tuz Gölü，行程只停二十分鐘左右。沒想到土耳其這麼有名的天空之鏡，竟然就在一個休息站旁邊。鹽湖是土耳其第二大湖，也是世界上數一數二大的高鹽度湖。冬天的湖邊是淺水加泥，水面平得像鏡子，天空整個倒映下來。大家站在石頭上拍照，免得鞋子沾到鹽和泥。老婆倒影那張最好看。</p>
+<div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-01.jpg" data-alt="鹽湖天空之鏡，老婆的倒影" aria-label="放大：鹽湖天空之鏡，老婆的倒影"><img src="photos/d3-saltlake-01.jpg" alt="鹽湖天空之鏡，老婆的倒影" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>鹽湖天空之鏡，老婆的倒影</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d3-saltlake-02.jpg" data-alt="老婆走在鹽湖鏡面上" aria-label="放大：老婆走在鹽湖鏡面上"><img src="photos/d3-saltlake-02.jpg" alt="老婆走在鹽湖鏡面上" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>老婆走在鹽湖鏡面上</figcaption></figure></div>
+<p>之後再拉車約一百八十公里到卡帕多奇亞，晚上住在 Ürgüp。這趟沒有住洞穴飯店，奇岩和地下城都是白天去看。兩天車程加起來已經很可觀。土耳其真的很大，景點和景點之間不是「順路」，是認真在移動。</p>
+</section>
+<section class="day"><h2 id="day-4">第四天｜12/15　卡帕多奇亞：霧裡的石頭城市</h2>
+<p>這天原本是熱氣球的日子。</p>
+<p>清晨六點半集合，霧大到路燈暈成一團，天空什麼都看不見。接駁車一排停在飯店外等，最後官方宣布三個飛行區全部取消。我們在霧中合照，背景只有白茫茫一片。老婆夢想清單的第一站，就這樣先被一場霧擋了下來。</p>
+<div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-01.jpg" data-alt="夫妻在霧中自拍" aria-label="放大：夫妻在霧中自拍"><img src="photos/d4-cappadocia-01.jpg" alt="夫妻在霧中自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在霧中自拍</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-02.jpg" data-alt="夫妻在觀景台前，霧中山谷" aria-label="放大：夫妻在觀景台前，霧中山谷"><img src="photos/d4-cappadocia-02.jpg" alt="夫妻在觀景台前，霧中山谷" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在觀景台前，霧中山谷</figcaption></figure></div>
+<p>不過卡帕多奇亞的一天還是照走。上午先去三美人精靈煙囪，霧裡的石柱若隱若現，外面大約兩度。</p>
+<aside class="note"><strong>歷史小註：</strong> 卡帕多奇亞的奇岩來自火山噴發後堆積的凝灰岩，經過長年風化侵蝕，形成一座座「精靈煙囪」。這裡也有許多早期基督徒開鑿的岩石教堂和地下城，1985 年以「哥樂美國家公園和卡帕多奇亞岩石遺址」之名列入 UNESCO 世界遺產。</aside>
+<p>我說：「之前跟團，常常會抱怨停留的時間太短，可是現在這個天氣，我覺得停留十五分鐘，是很剛好。」這句話成了今天的節奏：每個景點十五分鐘，冷到剛剛好。</p>
+<p>在手工地毯工廠，婦女坐在織機前手工打結，旁邊掛滿各色絲線。展示間的地毯鋪滿地板，團員脫了鞋踩上去感受。我印象最深的卻是另一件事：「他們樹種在房子裡面。看了好幾次，樹都在房子中間，感覺蠻帥的。」</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-03.jpg" data-alt="精靈煙囪" aria-label="放大：精靈煙囪"><img src="photos/d4-cappadocia-03.jpg" alt="精靈煙囪" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>精靈煙囪</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-04.jpg" data-alt="地毯工廠，滿地手工地毯" aria-label="放大：地毯工廠，滿地手工地毯"><img src="photos/d4-cappadocia-04.jpg" alt="地毯工廠，滿地手工地毯" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>地毯工廠，滿地手工地毯</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-05.jpg" data-alt="霧中的烏其沙與山谷" aria-label="放大：霧中的烏其沙與山谷"><img src="photos/d4-cappadocia-05.jpg" alt="霧中的烏其沙與山谷" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>霧中的烏其沙與山谷</figcaption></figure></div>
+<p>烏其沙城堡一開始霧很大，我們停了十五分鐘拍照，最後城堡慢慢露出全貌。霧裡的洞穴岩柱像一整座石頭城市，我們在藍眼睛樹下合照。這裡是卡帕多奇亞最高的地方之一，整座山都是挖出來的洞穴房間，以前的人就住在石頭裡面。</p>
+<p>接著是獵人谷。我笑說：「又一個十五分鐘，哈。」這時霧散了，峽谷全景整個出來，哥樂美鎮就在後面。以前獵人在這條峽谷打獵，岩壁上的小洞是鴿子屋，鴿糞拿來當葡萄園的肥料。遠方山坡整片積雪，峰頂的岩石太陡、積不住雪，所以是黑的。回望烏其沙城堡，山頂插著土耳其國旗，山腳是整片洞穴屋，在霧裡像海市蜃樓。</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-06.jpg" data-alt="霧散後的奇岩群" aria-label="放大：霧散後的奇岩群"><img src="photos/d4-cappadocia-06.jpg" alt="霧散後的奇岩群" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>霧散後的奇岩群</figcaption></figure></div>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-07.jpg" data-alt="夫妻在獵人谷觀景台比讚" aria-label="放大：夫妻在獵人谷觀景台比讚"><img src="photos/d4-cappadocia-07.jpg" alt="夫妻在獵人谷觀景台比讚" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在獵人谷觀景台比讚</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-08.jpg" data-alt="獵人谷全景" aria-label="放大：獵人谷全景"><img src="photos/d4-cappadocia-08.jpg" alt="獵人谷全景" width="1600" height="1200" loading="lazy" decoding="async"></button><figcaption>獵人谷全景</figcaption></figure></div>
+<p>午餐在一間洞穴餐廳，整間挖在山洞裡，天花板和牆壁都是石頭。我們點了名菜 testi kebabı 陶罐燉肉：陶罐當場敲開，肉倒出來配奶油飯，雞肉、牛肉都吃了。這間餐廳很特別，吃的是陶罐料理。</p>
+<p>下午去陶瓷觀光工坊，工坊也是挖在洞穴裡，牆上掛滿手繪盤子。我們用彩繪陶杯喝茶乾杯。我的評語很生意人：「算較平價些的購物站，有三、五、十，也有二十、四十、六十，當然也有幾百上千的。」</p>
+<p>之後是駱駝岩。這裡的岩石偏紅，和早上的三美人不一樣。我們借位拍照，老婆用手掌托住石柱、捏住帽子。我補了一句：「少補了最後一個十五分鐘。今天卡帕多奇亞每個景點十五分鐘，天氣冷，這樣剛剛好。」</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-09.jpg" data-alt="洞穴餐廳內部" aria-label="放大：洞穴餐廳內部"><img src="photos/d4-cappadocia-09.jpg" alt="洞穴餐廳內部" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>洞穴餐廳內部</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-10.jpg" data-alt="夫妻用彩繪陶杯喝茶" aria-label="放大：夫妻用彩繪陶杯喝茶"><img src="photos/d4-cappadocia-10.jpg" alt="夫妻用彩繪陶杯喝茶" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻用彩繪陶杯喝茶</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-cappadocia-11.jpg" data-alt="老婆在駱駝岩借位托石柱" aria-label="放大：老婆在駱駝岩借位托石柱"><img src="photos/d4-cappadocia-11.jpg" alt="老婆在駱駝岩借位托石柱" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>老婆在駱駝岩借位托石柱</figcaption></figure></div>
+<p>下午團員去坐吉普車，我們選自由活動，就近逛 Ürgüp。先到 Turasan 葡萄酒店看酒牆，買了店家推薦的 Kalecik Karası 紅酒，果香順口、不甜。烈酒稅很重，比台灣貴，就不買了，rakı 留到後面再說。</p>
+<p>然後逛地毯店。老婆買了一條九十乘一百五十公分的地毯，晚上回飯店攤開，看背面和流蘇，確認不是真絲，也不是手工。我的結論沒有糾結：「其實我沒什麼差，老婆高興就好。」老闆很熱情，最後還擁抱道別。我說：「因為我們買得不亦樂乎，打個卡。」</p>
+<p>傍晚的 Ürgüp 有聖誕市集，火盆、聖誕樹、雪人，山頂打著燈。市集裡看到縞瑪瑙雕的蘋果和梨子，路過看看就好。</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d4-urgup-01.jpg" data-alt="Ürgüp 聖誕市集夜景" aria-label="放大：Ürgüp 聖誕市集夜景"><img src="photos/d4-urgup-01.jpg" alt="Ürgüp 聖誕市集夜景" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>Ürgüp 聖誕市集夜景</figcaption></figure></div>
+<p>晚上發生一件小插曲。老婆在鎮中心買了銀飾，回飯店吃晚餐時發現少了一件。我們請領隊拜託導遊打電話去店裡，店家回說應該是我們自己收起來了。老婆聽到很生氣，覺得被誤會：明明是店家少給，卻被說成自己收起來。我其實勸她算了，為了一件銀飾跟店家吵不值得。同團的團員都很擔心老婆，怕她心情受影響，紛紛來關心。</p>
+<p>後來我們準備過去店裡當面對件數，出發前領隊請大家等一下，導遊已經把少的那件取回來了。東西齊了，團員一起放下懸著的心，很開心。大家感情很好，這是個蠻有意思的故事。</p>
+<p>熱氣球沒飛成，但這一天並不空：霧、石頭、地毯、紅酒、銀飾，還有一句「老婆高興就好」。</p>
+</section>
+<section class="day"><h2 id="day-5">第五天｜12/16　卡帕多奇亞 → 孔亞：雪中的地下城，和一杯會占卜的咖啡</h2>
+<p>早上離開卡帕多奇亞往孔亞，第一站是卡亞瑟希爾岩城。抵達時山坡積雪，洞穴房間一層疊一層，山頂有城堡，旁邊立著清真寺尖塔。外面雨夾雪，雖然很冷，但很有趣。</p>
+<p>這裡的地下城，據說是 2014 年拆舊房子做都市更新時意外挖到的，整座城市底下藏著一座地下城。我說：「裡面感覺不算大，就繞一圈，但最後那一段真的蠻小的。」最後一段要彎腰低頭鑽過去，牌子還寫著小心低天花板。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-cappadocia-03.jpg" data-alt="地下城內部通道" aria-label="放大：地下城內部通道"><img src="photos/d5-cappadocia-03.jpg" alt="地下城內部通道" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>地下城內部通道</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-cappadocia-04.jpg" data-alt="雪中洞穴岩壁" aria-label="放大：雪中洞穴岩壁"><img src="photos/d5-cappadocia-04.jpg" alt="雪中洞穴岩壁" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>雪中洞穴岩壁</figcaption></figure></div>
+<p>外面雪越下越大。我堆了一個小雪人：「是我堆的，中年頑童玩一下雪。」老婆戴著紅帽子、撐著櫻花傘，在白雪裡特別顯眼。她還透過自己的助理做了一張雜誌封面風格的圖，寫著「土耳其地下洞堡，下雪中好美也好冷」。我們的旅行記錄，就這樣多了她的一版。</p>
+<div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-cappadocia-01.jpg" data-alt="雪中地下城入口，老婆撐櫻花傘" aria-label="放大：雪中地下城入口，老婆撐櫻花傘"><img src="photos/d5-cappadocia-01.jpg" alt="雪中地下城入口，老婆撐櫻花傘" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>雪中地下城入口，老婆撐櫻花傘</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-cappadocia-02.jpg" data-alt="夫妻在雪中岩城自拍" aria-label="放大：夫妻在雪中岩城自拍"><img src="photos/d5-cappadocia-02.jpg" alt="夫妻在雪中岩城自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在雪中岩城自拍</figcaption></figure></div>
+<p>車上我一路問土耳其的房地產：昨天地毯工廠那整座山是不是老闆家的、地便不便宜、台灣人能不能持有、土耳其在中亞和歐洲之間是不是很有潛力。做房子相關工作的人，到了哪裡都會先看土地和房子，這很我。</p>
+<p>休息站有罐子標籤寫著 Safflower，我問「真的？」那是紅花，不是番紅花，長得像番紅花絲，常用來冒充；真番紅花只有那麼一點點，價格完全是另一個世界。</p>
+<p>古驛站 Sultanhanı 只停下來拍外觀。我說：「拍幾張照二十分鐘，其實大部份在休息站等。」這座 1229 年建成的驛站，是塞爾柱時期的大型商隊驛站。外面下著雨，地上濕濕的，大家包得緊緊地拍照。</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-sultanhan-01.jpg" data-alt="夫妻在 Sultanhanı 古驛站大門前" aria-label="放大：夫妻在 Sultanhanı 古驛站大門前"><img src="photos/d5-sultanhan-01.jpg" alt="夫妻在 Sultanhanı 古驛站大門前" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在 Sultanhanı 古驛站大門前</figcaption></figure></div>
+<p>往孔亞的車上，我問下一站是不是先吃午餐、孔亞特別在哪裡、魯米是誰、孔亞有什麼特產。孔亞曾是塞爾柱蘇丹國的首都，也是土耳其比較保守的城市之一，我們到的時候正逢魯米逝世紀念週。車上還聊到自由行在土耳其城市之間怎麼移動，結論是這趟路線如果自由行，會是飛機加巴士的組合。這麼一想，跟團的長車程頓時變得可以理解。</p>
+<p>午餐在孔亞的 Lokmahane，銀盤上桌很有儀式感。主菜是孔亞招牌 Etli Ekmek 長餅，起司版和肉末版各一盤。我把沙拉夾進 pide 麵包裡吃，說「這是我的」，又補一句：「天氣冷多吃了不少。」</p>
+<p>下午去錫萊村，位於孔亞西邊約八公里，是希臘人的舊村落，重點是 Aya Elena 教堂、溪上的石橋和山壁上的洞穴。這裡曾是少數一直保存卡帕多奇亞希臘語的村落之一。</p>
+<p>我先注意到的是貓：「我覺得土耳其這裡的貓很囂張。」土耳其的街貓由市政府結紮、打疫苗、餵食，耳朵剪一角就是已結紮的記號。貓躺在店門口，店家也不能趕。難怪牠們一隻比一隻有氣勢。</p>
+<div class="media media-single"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-sille-01.jpg" data-alt="錫萊村溪邊雪景" aria-label="放大：錫萊村溪邊雪景"><img src="photos/d5-sille-01.jpg" alt="錫萊村溪邊雪景" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>錫萊村溪邊雪景</figcaption></figure></div>
+<p>村裡雜貨店擺著一整排土耳其紅茶，我問是不是蘋果茶。答案是：蘋果茶是賣給觀光客的沖泡粉，土耳其人自己喝的是黑海紅茶，一天可以喝十幾杯。我又問這裡哪裡有酒莊，實際上村裡只有茶和咖啡，rakı 小瓶在錫萊沒買到。尋酒支線繼續。</p>
+<p>天氣實在太冷，我找了一間咖啡廳坐下，點一杯無糖土耳其咖啡。我的原話是：「錫萊村這裡風景蠻漂亮的，可是外面在那裡也是有夠冷，所以我找了一間咖啡廳，坐著喝一杯土耳其咖啡。土耳其咖啡的味道還有一點可可味，我老婆是喝不習慣，喝起來裡面有粉粉的。」</p>
+<p>喝完把杯子倒扣在盤子上，等咖啡渣流成圖案來占卜。我連問要等多久、渣是不是會掉到盤子上、是不是看杯底，大約三分鐘就翻開來拍。解讀起來，像是心裡有件放不下的事、近期會有機會或消息、遠行順利。團友也把杯子拿來一起占卜，笑聲比占卜本身更重要。</p>
+<p>離開錫萊，往梅夫拉納博物館的路上，我問起魯米大師的七個忠告，還要求翻成白話：幫人要大方像河流、對人慈悲像太陽、別人的錯不要到處講像夜晚遮住、生氣先冷靜、做人謙虛像土地、心胸寬大像海洋、做自己不要裝，說的跟做的一樣。</p>
+<p>梅夫拉納博物館原本是梅夫勒維教團（也就是旋轉舞苦行僧）的道場，裡面是魯米的陵墓，那座綠色圓頂是孔亞的地標。正逢紀念週，館內氣氛莊嚴。館裡有供奉先知穆罕默德鬍鬚的盒子、魯米的陵墓與金色壁龕、滿牆書法、淨身亭和尖塔。我們湊近鬍鬚盒聞味道，表情都很認真。我還拍到一部 1314 年的手抄古蘭經，七百多年了，字還是很美。</p>
+<p>我自己記得幾句忠告：生氣如死者、慈悲如太陽、助人如河流、掩錯如夜晚，還自己加了一句「不說妄語」。最後七句都寫了下來：助人如河流／慈悲如太陽／掩錯如夜晚／生氣如死者／謙遜如土地／寬容如海洋／做自己，不要裝。</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-konya-01.jpg" data-alt="梅夫拉納博物館外觀與綠頂" aria-label="放大：梅夫拉納博物館外觀與綠頂"><img src="photos/d5-konya-01.jpg" alt="梅夫拉納博物館外觀與綠頂" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>梅夫拉納博物館外觀與綠頂</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-konya-02.jpg" data-alt="魯米陵墓與金色壁龕" aria-label="放大：魯米陵墓與金色壁龕"><img src="photos/d5-konya-02.jpg" alt="魯米陵墓與金色壁龕" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>魯米陵墓與金色壁龕</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d5-konya-03.jpg" data-alt="夫妻在梅夫拉納博物館內合照" aria-label="放大：夫妻在梅夫拉納博物館內合照"><img src="photos/d5-konya-03.jpg" alt="夫妻在梅夫拉納博物館內合照" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在梅夫拉納博物館內合照</figcaption></figure></div>
+<p>傍晚抵達孔亞的飯店，房間窗外是塞爾柱塔、輕軌和遠處的雪山，黃昏很美，下班時間車很多。我說：「遠處確實美，但我想看的是小商店。」比起購物中心，我更想看樓下那排在地小商店：雜貨、五金，燈都亮了，那才是生活。</p>
+<p>晚上到附近超市看酒區，確認沒有要找的 rakı 小瓶。尋酒支線還沒結束。旋轉舞儀式的官方票已經售完，就照團走，不硬湊。</p>
+</section>
+<section class="day"><h2 id="day-6">第六天｜12/17　孔亞 → 棉堡：冷了這麼多天，曬一下太陽超舒服</h2>
+<p>清晨的孔亞大約零下四度，體感更冷；棉堡白天大約十一度、晴天。同一天，像兩個季節。</p>
+<p>我喉嚨有點癢、有少許痰，出門前用圍巾遮住口鼻，帽子手套都戴好，免得吸到冷風。</p>
+<p>車上聽領隊講歷史。這團的歷史主要是領隊在講，我覺得他「蠻會講的像歷史老師」，而且「當然好，他推購物反而少」。車上還聽到拉美西斯二世護照的故事：木乃伊送到法國修復也要辦護照，職業欄寫著「國王（已故）」。</p>
+<p>往棉堡途中的休息站，我看到羅勒籽飲料，一顆顆羅勒籽泡水後膨脹，像山粉圓，就問了它和奇亞籽的差別，結論是台灣都有賣，不用從土耳其帶回去。我點了一杯熱蜂蜜薑茶，薑暖胃、蜂蜜潤喉，正對我的喉嚨癢。老婆捧著蜂蜜薑茶，笑得很開心，背景是雪山。</p>
+<p>長車程就是這樣，歷史、食物、身體的小狀況，輪流上車。</p>
+<p>下午到棉堡，先走希拉波里斯古城入口、羅馬浴場博物館，再去看白色的石灰華梯田。</p>
+<aside class="note"><strong>歷史小註：</strong> 棉堡在土耳其語裡是「棉花城堡」的意思。溫泉水流出後，水中的碳酸鈣沉積下來，形成一層層白色梯田。這裡和山頂的希拉波里斯古城，1988 年一起列入 UNESCO 世界遺產。</aside>
+<p>我赤腳走在白色梯田上，說：「其實大藍池的水很冷，旁邊的小溪才是溫泉水流下去的地方。我們是走一走就去泡一下溫泉，走一走就泡溫泉，不然實在是冷到受不了。」冬天，腳踩冰水，身上穿羽絨，這個畫面本身就很土耳其十二月。後來我又補了一句：「其實這個體驗還是非常得好，這四周的環境很美，白白的，再加上藍色的水拍起來，而且今天天氣很好。」</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-pamukkale-01.jpg" data-alt="夫妻在棉堡白色梯田自拍" aria-label="放大：夫妻在棉堡白色梯田自拍"><img src="photos/d6-pamukkale-01.jpg" alt="夫妻在棉堡白色梯田自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在棉堡白色梯田自拍</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-pamukkale-02.jpg" data-alt="老婆在棉堡梯田上自拍" aria-label="放大：老婆在棉堡梯田上自拍"><img src="photos/d6-pamukkale-02.jpg" alt="老婆在棉堡梯田上自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>老婆在棉堡梯田上自拍</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-pamukkale-03.jpg" data-alt="棉堡白色石灰華梯田與藍色水池" aria-label="放大：棉堡白色石灰華梯田與藍色水池"><img src="photos/d6-pamukkale-03.jpg" alt="棉堡白色石灰華梯田與藍色水池" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>棉堡白色石灰華梯田與藍色水池</figcaption></figure></div>
+<p>希拉波里斯古劇場保存得很好，舞台牆還在。夕陽下的古城，我們和團友合照。我自己補上兩句感想：「冷了這麼多天，曬一下太陽超舒服的」「這團大家感情很好，交流互動很豐富」。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-hierapolis-01.jpg" data-alt="夫妻在希拉波里斯古劇場" aria-label="放大：夫妻在希拉波里斯古劇場"><img src="photos/d6-hierapolis-01.jpg" alt="夫妻在希拉波里斯古劇場" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在希拉波里斯古劇場</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-hierapolis-02.jpg" data-alt="希拉波里斯古劇場全景" aria-label="放大：希拉波里斯古劇場全景"><img src="photos/d6-hierapolis-02.jpg" alt="希拉波里斯古劇場全景" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>希拉波里斯古劇場全景</figcaption></figure></div>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d6-hierapolis-03.jpg" data-alt="夕陽下的棉堡與古城全景" aria-label="放大：夕陽下的棉堡與古城全景"><img src="photos/d6-hierapolis-03.jpg" alt="夕陽下的棉堡與古城全景" width="1900" height="589" loading="lazy" decoding="async"></button><figcaption>夕陽下的棉堡與古城全景</figcaption></figure></div>
+<p>傍晚到溫泉小鎮 Karahayıt。從孔亞到棉堡，今天坐車大約六個小時，我說好累，還問從另一個方向走會不會比較快。老婆戴著紅帽子在鎮中心逛小店，看到冒煙的紅色石灰華，還有夕陽下的清真寺尖塔。酒櫃裡有幾種 rakı，但沒有要找的那一支；毛巾攤也路過看看，丹尼茲利是土耳其的毛巾產地，牌子寫得很清楚。</p>
+<p>明天清晨，還有更重要的事：熱氣球。</p>
+</section>
+<section class="day"><h2 id="day-7">第七天｜12/18　棉堡 → 艾菲索斯 → 庫薩達西：球，真的飛起來了</h2>
+<p>清晨坐接駁車去搭熱氣球。棉堡日出大約八點十四分，天氣晴朗。這一次，球真的飛起來了。</p>
+<p>從地面看熱氣球充氣就覺得很興奮。燃燒器的火焰往上噴，藍白條紋的球慢慢站了起來。升空後，我們在吊籃裡自拍：老婆戴著紅色眼睛圖案的毛帽、穿淺藍色羽絨外套，我戴黑帽、用圍巾遮住下半張臉，手上拿著小型雲台相機。背景是其他熱氣球、晨霧、山巒和棉堡白色的石灰華，太陽剛升起，金色的光打在我們臉上。老婆笑得很開心，還比了勝利手勢；我表情比較冷靜，包得緊緊的。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-01.jpg" data-alt="夫妻在吊籃中自拍，老婆比勝利手勢" aria-label="放大：夫妻在吊籃中自拍，老婆比勝利手勢"><img src="photos/d7-pamukkale-balloon-01.jpg" alt="夫妻在吊籃中自拍，老婆比勝利手勢" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在吊籃中自拍，老婆比勝利手勢</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-02.jpg" data-alt="空拍棉堡湖泊與白色石灰華" aria-label="放大：空拍棉堡湖泊與白色石灰華"><img src="photos/d7-pamukkale-balloon-02.jpg" alt="空拍棉堡湖泊與白色石灰華" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>空拍棉堡湖泊與白色石灰華</figcaption></figure></div>
+<p>一顆黃色熱氣球低低飛過湖面，倒影完整地映在水裡，旁邊就是棉堡白色的山坡。從空中往下看，有湖泊和湖中小島、白色石灰華、小鎮和田野，還看得到希拉波里斯古城。粉紅色的晨空下，好幾顆熱氣球飄在田野上方，有的球身上寫著別家航空公司的名字，天空突然變得很國際。</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-03.jpg" data-alt="日出時湖面上的熱氣球群" aria-label="放大：日出時湖面上的熱氣球群"><img src="photos/d7-pamukkale-balloon-03.jpg" alt="日出時湖面上的熱氣球群" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>日出時湖面上的熱氣球群</figcaption></figure></div>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-04.jpg" data-alt="夫妻在吊籃中，背景白色石灰華" aria-label="放大：夫妻在吊籃中，背景白色石灰華"><img src="photos/d7-pamukkale-balloon-04.jpg" alt="夫妻在吊籃中，背景白色石灰華" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在吊籃中，背景白色石灰華</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-05.jpg" data-alt="黃色熱氣球與湖面倒影" aria-label="放大：黃色熱氣球與湖面倒影"><img src="photos/d7-pamukkale-balloon-05.jpg" alt="黃色熱氣球與湖面倒影" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>黃色熱氣球與湖面倒影</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-pamukkale-balloon-06.jpg" data-alt="天空中散布的熱氣球" aria-label="放大：天空中散布的熱氣球"><img src="photos/d7-pamukkale-balloon-06.jpg" alt="天空中散布的熱氣球" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>天空中散布的熱氣球</figcaption></figure></div>
+<p>我的感受是：「很冷，很興奮很穩，通通都有，很棒耶，很棒厲害。」後來我又補了一段，這段才是這趟旅行的主線：</p>
+<blockquote class="spoken">「今天棉堡熱氣球有飛。這次來土耳其旅遊最重要的，就是我老婆說她想要慶生，我們出發的那一天剛好是她的生日，所以她一看到這個團馬上就報名了，還一直在跟我說她夢想清單之一達成的。從地面上看到熱氣球再充氣就覺得很興奮，飛到天空中其實熱氣球很穩，只是天上很冷，整個行程大家都很興奮。這一次土耳其的旅遊感受加分很多。」</blockquote>
+<p>降落後，全團在吊籃裡合照，大家比愛心、比勝利手勢，氣氛很好。老婆站在熱氣球前，雙手舉高大笑，火焰剛好從她頭後方噴出來。工作人員倒了氣泡酒慶祝，我們舉杯乾杯，也拿到了飛行證書。卡帕多奇亞被霧取消的那一課，在棉堡補回來了，而且補得很漂亮。</p>
+<p>熱氣球之後身體還是冷，買了一大杯無糖拿鐵來暖。接著去乳膠展示中心。我一早就覺得不太合理：土耳其不是天然乳膠的產地，丹尼茲利真正有名的是棉紡織、毛巾和浴袍。現場說原料是從馬來西亞運來土耳其生產的，我明確表示不會想買。</p>
+<p>下午是艾菲索斯，大約逛三個小時。</p>
+<aside class="note"><strong>歷史小註：</strong> 艾菲索斯曾是羅馬帝國時期小亞細亞的重要城市，以阿緹蜜絲神殿聞名，那是古代世界七大奇蹟之一。古城 2015 年列入 UNESCO 世界遺產。塞爾蘇斯圖書館建於西元二世紀初，是為了紀念羅馬執政官塞爾蘇斯而建的陵墓兼圖書館，現在看到的立面是 1970 年代修復的。</aside>
+<p>進古城前，我問了「豬和魚和火」，那是建城傳說：神諭說魚和野豬會指路；煎魚時魚跳出鍋子，火星點燃了草叢，野豬從裡面衝出來，追到野豬的地方，就成了建城之地。</p>
+<p>古城裡有基督教暗號的輪盤石刻、陶管水道和古城模型，古代的港口如今只剩藍色標示。我一路問為什麼會變成廢墟、石灰是不是燒石頭來的、生石灰和熟石灰差在哪裡，一路聊到羅馬混凝土。對我來說，參觀古蹟不只是拍照，是把材料和工法問到底。</p>
+<p>艾菲索斯的貓果然很多，橘貓和虎斑貓在石頭上吃飼料，有隻橘貓站在柱子上，柱基上還有貓在睡覺。我們在小劇場前自拍，老婆戴著紅帽、張開雙手站在港口大道中央，手摸著柱身的凹槽。聖火台、勝利女神妮姬浮雕、赫拉克勒斯門、圖拉真噴泉、哈德良神殿、馬賽克地坪，一路往下走。看到妮姬，我聯想到《航海王》魯夫的尼卡果實，聊起尼卡和妮姬同源的說法。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-ephesus-01.jpg" data-alt="夫妻在艾菲索斯自拍" aria-label="放大：夫妻在艾菲索斯自拍"><img src="photos/d7-ephesus-01.jpg" alt="夫妻在艾菲索斯自拍" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在艾菲索斯自拍</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-ephesus-02.jpg" data-alt="艾菲索斯石板街道" aria-label="放大：艾菲索斯石板街道"><img src="photos/d7-ephesus-02.jpg" alt="艾菲索斯石板街道" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>艾菲索斯石板街道</figcaption></figure></div>
+<p>塞爾蘇斯圖書館前，我們仰角自拍；老婆坐在台階上，旁邊是一尊無頭女神像。再往前是市集廣場、港口大道和大劇場，大劇場正在修復，只能在外面拍。</p>
+<div class="media media-grid-2 media-people"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-ephesus-03.jpg" data-alt="夫妻在塞爾蘇斯圖書館前，背景圖書館立面" aria-label="放大：夫妻在塞爾蘇斯圖書館前，背景圖書館立面"><img src="photos/d7-ephesus-03.jpg" alt="夫妻在塞爾蘇斯圖書館前，背景圖書館立面" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在塞爾蘇斯圖書館前，背景圖書館立面</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-ephesus-04.jpg" data-alt="老婆站在塞爾蘇斯圖書館柱前" aria-label="放大：老婆站在塞爾蘇斯圖書館柱前"><img src="photos/d7-ephesus-04.jpg" alt="老婆站在塞爾蘇斯圖書館柱前" width="1200" height="1600" loading="lazy" decoding="async"></button><figcaption>老婆站在塞爾蘇斯圖書館柱前</figcaption></figure></div>
+<p>逛完往出口的松樹林走，我說：「來土耳其之前其實以為土耳其是中東的國家，還是共產的。很顛覆我的想像。」土耳其是世俗共和國、北約成員，也不是阿拉伯國家。這些原本只是標籤的印象，在古城和海邊之間，慢慢變成我親眼看到的樣子。</p>
+<p>往庫薩達西的車上聊到經濟：通膨讓可樂從二點七里拉漲到七十七里拉，房子反而保值，未來充滿不確定性。我說：「來這趟刷新我不少觀念。」</p>
+<p>傍晚抵達庫薩達西海邊，真的看到了愛琴海的日落。海面一片橙光，沙灘上散落著橘子，老婆坐在沙灘上看夕陽，我們拍了好幾張合照。只是心情沒有畫面那麼美好，我們拌了幾句嘴。旅行就是這樣，夕陽很美，人也還是會拌嘴，照實寫才像真的。</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-kusadasi-01.jpg" data-alt="夫妻在愛琴海夕陽下合照" aria-label="放大：夫妻在愛琴海夕陽下合照"><img src="photos/d7-kusadasi-01.jpg" alt="夫妻在愛琴海夕陽下合照" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>夫妻在愛琴海夕陽下合照</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-kusadasi-02.jpg" data-alt="老婆坐在沙灘看夕陽" aria-label="放大：老婆坐在沙灘看夕陽"><img src="photos/d7-kusadasi-02.jpg" alt="老婆坐在沙灘看夕陽" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>老婆坐在沙灘看夕陽</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d7-kusadasi-03.jpg" data-alt="愛琴海夕陽海景" aria-label="放大：愛琴海夕陽海景"><img src="photos/d7-kusadasi-03.jpg" alt="愛琴海夕陽海景" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>愛琴海夕陽海景</figcaption></figure></div>
+</section>
+<section class="day"><h2 id="day-8">第八天｜12/19　庫薩達西 → 伊茲密爾 → 布爾薩：一座電梯塔，和最後一晚的尋酒</h2>
+<p>清晨出發，我還在咳，戴著口罩上團車，車上咳嗽聲此起彼落，全團都在咳。老婆把圍巾放進隨身包，下午進布爾薩大清真寺時要用。</p>
+<p>第一站是塞爾丘克的皮衣工廠。門口停著一台 1950 年代初的奶油白雪佛蘭老爺車，排場做得很足。模特兒走秀，牆上掛著一排義大利品牌，桌上擺著招待的酒杯。秀場會發圈選卡，喜歡哪件就圈號碼，秀完再拿卡去試穿、談價錢；圈了，銷售人員就會黏上來，所以看秀就好。</p>
+<p>店名還鬧了一場小誤會。我先說錯一個品牌名，又自己更正，還問那是不是這間工廠的名字。後來柱子上的照片寫著「we turn leather into ART」，才確認這間店的名字，那個品牌只是裡面賣的其中一個。藍色水貂皮草的吊牌價格驚人，我說「帥氣」，被以為是在說衣服，我更正：「不是，是價格帥氣。」</p>
+<p>最後還是買了，是幫媽媽買的皮衣，媽媽想要的。</p>
+<p>休息站看到包裝上寫著 Mr. NO 的三明治，我問為什麼叫 Mr. NO，原來是創辦人名字的縮寫。我笑說：「不是就算餓了也不要買的意思啊。」路過看看，沒有買。</p>
+<p>中午前抵達伊茲密爾的 Alsancak，這一帶是咖啡館街。阿珊索爾塔是一座紅磚電梯塔，1907 年由一位猶太富商興建，用來連接海邊街區和山坡上的住宅，省去爬一百五十五階的力氣，現在免費搭乘，頂樓咖啡館可以看海灣全景。這一帶以前是猶太社區，門口有一塊藍牌，是在伊茲密爾出生的歌手寫給家鄉的歌，旁邊立著吉他雕像。</p>
+<p>老婆和團友在門口比 YA，我們在塔頂合照。山坡上的房子和樓梯很像釜山的甘川洞，房子蓋在山坡上，看出去就是海。麵包店的牌子寫著 Askıda Ekmek，意思是「掛著的麵包」：客人多付一個麵包的錢，留給需要的人來拿，是土耳其版的待用麵包。</p>
+<p>我問：「這裡一般是要看什麼東西呀？」答案就是海灣全景。這座塔原本是交通工具，現在伊茲密爾人會上來喝咖啡、看日落。塔頂風大，我還在咳，口罩戴好，拍完就進室內。塔下買了開心果冰淇淋，老婆付的錢，冬天吃冰也是要的，我只吃了半支。</p>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-izmir-01.jpg" data-alt="阿珊索爾塔外觀" aria-label="放大：阿珊索爾塔外觀"><img src="photos/d8-izmir-01.jpg" alt="阿珊索爾塔外觀" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>阿珊索爾塔外觀</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-izmir-02.jpg" data-alt="夫妻在阿珊索爾塔頂看伊茲密爾" aria-label="放大：夫妻在阿珊索爾塔頂看伊茲密爾"><img src="photos/d8-izmir-02.jpg" alt="夫妻在阿珊索爾塔頂看伊茲密爾" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>夫妻在阿珊索爾塔頂看伊茲密爾</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-izmir-03.jpg" data-alt="塔頂俯瞰伊茲密爾海灣" aria-label="放大：塔頂俯瞰伊茲密爾海灣"><img src="photos/d8-izmir-03.jpg" alt="塔頂俯瞰伊茲密爾海灣" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>塔頂俯瞰伊茲密爾海灣</figcaption></figure></div>
+<p>路上我一個字一個字問翻譯：Yeni 是新的、Yıl 是年、Festivali 是節慶，合起來就是新年節慶。接著到伊茲密爾鐘樓，1901 年落成，是這座城市的地標，旁邊是省政府大樓。廣場上鴿子很多，棕櫚樹配上海邊，很有地中海的味道。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-izmir-04.jpg" data-alt="伊茲密爾廣場與成群鴿子" aria-label="放大：伊茲密爾廣場與成群鴿子"><img src="photos/d8-izmir-04.jpg" alt="伊茲密爾廣場與成群鴿子" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>伊茲密爾廣場與成群鴿子</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-izmir-05.jpg" data-alt="伊茲密爾鐘樓" aria-label="放大：伊茲密爾鐘樓"><img src="photos/d8-izmir-05.jpg" alt="伊茲密爾鐘樓" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>伊茲密爾鐘樓</figcaption></figure></div>
+<p>午餐之後就是商店街，我說商店街很不錯。我們在商店街買了軟糖，圓盒和印著伊茲密爾鐘樓的鐵盒都買了。這裡的軟糖用甜菜糖製作、不用玉米糖漿，常溫可以放很久，但不要放冰箱，會變硬出水。</p>
+<p>往布爾薩的車上，領隊推薦了香料市集的咖啡和甜點老店，我要自己查證。結論是兩家都是真的老店，不是團購陷阱；咖啡可以買，軟糖已經買了不用重複，現吃的果仁蜜餅放不久、帶不回台灣，我說：「現吃的不行。」在休息站的星巴克，我買了一個卡帕多奇亞城市杯。熱氣球在那裡因為霧取消、後來在棉堡補飛，這只杯子就留作紀念。我又問栗子糖是什麼，那是布爾薩的名產，栗子用糖漿煮透。我不愛甜，送人可以，自己吃太甜。</p>
+<p>傍晚天黑時抵達布爾薩，燈亮了起來，廣場上有聖誕樹，週六晚上人很多。真絲圍巾因為團程時間少，沒能去 Koza Han 絲綢市集。等大家上廁所的空檔，我們在旁邊的老市集逛：金飾店一整排，金手鐲掛滿牆，土耳其人買黃金當作儲蓄、對抗通膨。布爾薩的紡織很有名，老婆戴著毛帽，看寢具、摸枕頭和床組。</p>
+<p>布爾薩大清真寺夜裡打了燈。</p>
+<aside class="note"><strong>歷史小註：</strong> 布爾薩是鄂圖曼帝國最早的首都。大清真寺由蘇丹巴耶濟德一世下令興建，1396 年動工、1399 年完工，內部由二十個圓頂覆蓋，牆上滿是大型書法，被稱為書法博物館也不為過。</aside>
+<p>寺裡鋪著紅地毯，中央有一座噴泉。老婆包著頭巾，揮手比讚，笑得很開心，我們也合了照。我的原話很誠實：「因為市集加時間少，所以心已不在清真寺，一直跑皮衣店，最終沒帶實體卡無法結帳做罷。」</p>
+<div class="media media-full"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-bursa-01.jpg" data-alt="布爾薩老市集拱廊" aria-label="放大：布爾薩老市集拱廊"><img src="photos/d8-bursa-01.jpg" alt="布爾薩老市集拱廊" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>布爾薩老市集拱廊</figcaption></figure></div>
+<div class="media media-grid-3"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-bursa-02.jpg" data-alt="傍晚的布爾薩，廣場燈亮起" aria-label="放大：傍晚的布爾薩，廣場燈亮起"><img src="photos/d8-bursa-02.jpg" alt="傍晚的布爾薩，廣場燈亮起" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>傍晚的布爾薩，廣場燈亮起</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-bursa-03.jpg" data-alt="暮色裡的宣禮塔，布爾薩大清真寺外" aria-label="放大：暮色裡的宣禮塔，布爾薩大清真寺外"><img src="photos/d8-bursa-03.jpg" alt="暮色裡的宣禮塔，布爾薩大清真寺外" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>暮色裡的宣禮塔，布爾薩大清真寺外</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d8-bursa-04.jpg" data-alt="布爾薩大清真寺內部，書法與圓頂" aria-label="放大：布爾薩大清真寺內部，書法與圓頂"><img src="photos/d8-bursa-04.jpg" alt="布爾薩大清真寺內部，書法與圓頂" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>布爾薩大清真寺內部，書法與圓頂</figcaption></figure></div>
+<p>晚上到飯店旁的 outlet 和超市。酒牆前我問有沒有 Beylerbeyi Gold，只有大瓶、沒有小瓶；最後買了 Beylerbeyi Göbek 和 Tekirdağ Altın Seri 兩款 rakı，兩家對比著喝。松樹蜜也買了，那是愛琴海松林的蜜露蜜，全球九成以上產自土耳其西南部，顏色深，有麥芽和松脂香，不太甜，台灣幾乎買不到。另外買了紅茶和土耳其咖啡，里拉花到只剩七十，剛好。</p>
+<p>我觀察到：「應該找刷卡的店，我覺得他們這裡很多，其實不用帶現金。」土耳其刷卡很普遍，這是這趟很實際的一個發現。飯店旁的皮件店也逛了，買了皮衣，老婆試了黑色斜拉鍊、黑色立領和酒紅款，酒紅那件最好看。</p>
+<p>回飯店開新買的 rakı，瓶口倒不出來，我說「不出來」。原來那是防灌裝的限流器，要倒過來甩，或拍瓶底才倒得出來。尋酒支線走到最後一晚，酒買到了，開瓶還要學一招。</p>
+</section>
+<section class="day"><h2 id="day-9">第九天｜12/20　布爾薩 → 伊斯坦堡 → 返台</h2>
+<p>最後一天，早上在布爾薩吃早餐，在車上看日出，經過奧斯曼加齊大橋，跨越伊茲密特灣，紅色貨輪在金色的海面上慢慢駛過。</p>
+<blockquote class="spoken">「最後一天，布爾薩往伊斯坦堡，車上看日出，過奧斯曼加齊大橋，馬爾馬拉海金光閃閃，紅色貨輪慢慢過。這片海全被土耳其包圍，世界唯一。十天土耳其，今天回家了。」</blockquote>
+<aside class="note"><strong>地理小註：</strong> 馬爾馬拉海北邊經博斯普魯斯海峽通往黑海，南邊經達達尼爾海峽通往愛琴海，四周都是土耳其的土地。奧斯曼加齊大橋 2016 年通車，主跨 1,550 公尺。</aside>
+<p>車上聊到導遊的收入。外國團依法要有持牌的當地導遊，購物店佣金也以導遊為帶客方，所以導遊的底薪與佣金份額都最高；領隊講歷史、顧團、處理各種事情。</p>
+<p>回到伊斯坦堡，這座城市和第一天夜裡車窗外的燈火已經很不一樣。第二天我們在這裡看藍色清真寺，坐船經過博斯普魯斯海峽，當時我說，這是我坐船看過最美的城市。最後一天再回到這裡，旅程剛好繞了一圈。</p>
+<div class="media media-grid-2"><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d9-bosphorus-01.jpg" data-alt="回程路上，晨光中的跨海大橋與伊斯坦堡天際線" aria-label="放大：回程路上，晨光中的跨海大橋與伊斯坦堡天際線"><img src="photos/d9-bosphorus-01.jpg" alt="回程路上，晨光中的跨海大橋與伊斯坦堡天際線" width="1425" height="1900" loading="lazy" decoding="async"></button><figcaption>回程路上，晨光中的跨海大橋與伊斯坦堡天際線</figcaption></figure><figure class="fig"><button type="button" class="fig-btn" data-src="photos/d9-istanbul-01.jpg" data-alt="最後一天回到伊斯坦堡，藍色清真寺前的合照" aria-label="放大：最後一天回到伊斯坦堡，藍色清真寺前的合照"><img src="photos/d9-istanbul-01.jpg" alt="最後一天回到伊斯坦堡，藍色清真寺前的合照" width="1900" height="1425" loading="lazy" decoding="async"></button><figcaption>最後一天回到伊斯坦堡，藍色清真寺前的合照</figcaption></figure></div>
+<p>下午前往伊斯坦堡機場。12 月 20 日 17:15，我們搭上土耳其航空 TK124，離開伊斯坦堡。</p>
+</section>
+<section class="day"><h2 id="day-10">第十天｜12/21　抵達桃園：球，真的飛起來了</h2>
+<p>12 月 21 日早上 08:45，飛機降落桃園。</p>
+<p>回想出發那天，12 月 12 日，是老婆的生日。她報名這個團，是因為坐熱氣球一直在她的夢想清單上。12 月 15 日清晨，卡帕多奇亞起了大霧，熱氣球取消；三天後的 12 月 18 日，在棉堡，天一亮，球真的飛起來了。</p>
+<p>夢想沒有照劇本走，但它還是實現了，只是換了一個地方、晚了三天。</p>
+<p>十天裡，我們看過博斯普魯斯海上的伊斯坦堡、番紅花城的老房子、卡帕多奇亞的石頭、孔亞的梅夫拉納博物館、棉堡的白色石灰華、艾菲索斯的古城，也在休息站、市集和商店裡，看見土耳其人真實的生活。rakı 從機場免稅店一路找到最後一晚，開瓶時還學會了對付防灌裝的限流器。</p>
+<p>帶回家的，有給媽媽的皮衣、軟糖、松樹蜜，還有那只卡帕多奇亞城市杯。更重要的是，老婆夢想清單上的那一項，已經打勾了。</p>
+</section>
+</article>
+
+<div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="照片檢視">
+  <div class="lb-inner">
+    <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+    <button type="button" class="lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+    <button type="button" class="lb-next" id="lb-next" aria-label="下一張">›</button>
+    <img id="lb-img" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var nav=document.querySelector('.site-nav');
+  var links=[].slice.call(document.querySelectorAll('.site-nav a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+
+  function onScroll(){
+    if(!nav) return;
+    var y=window.scrollY||0;
+    var hero=document.querySelector('.hero');
+    var threshold=hero?hero.offsetHeight*0.72:200;
+    nav.classList.toggle('is-solid', y>threshold);
+    var cur=null;
+    for(var i=0;i<sections.length;i++){
+      var r=sections[i].getBoundingClientRect();
+      if(r.top<=120) cur=sections[i];
+    }
+    links.forEach(function(a){
+      var on=cur && a.getAttribute('href')==='#'+cur.id;
+      a.classList.toggle('is-active', !!on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items=[].slice.call(document.querySelectorAll('.fig-btn, .hero-media'));
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lb-img');
+  var lbCap=document.getElementById('lb-cap');
+  var idx=0;
+  var lastFocus=null;
+
+  function openAt(i){
+    idx=i;
+    var el=items[idx];
+    var src=el.getAttribute('data-src');
+    var alt=el.getAttribute('data-alt')||'';
+    lbImg.src=src;
+    lbImg.alt=alt;
+    lbCap.textContent=alt;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.classList.add('lb-lock');
+    lastFocus=document.activeElement;
+    document.getElementById('lb-close').focus();
+  }
+  function close(){
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lb-lock');
+    lbImg.removeAttribute('src');
+    if(lastFocus) lastFocus.focus();
+  }
+  function next(d){
+    idx=(idx+d+items.length)%items.length;
+    openAt(idx);
+  }
+  items.forEach(function(el,i){
+    el.addEventListener('click', function(){ openAt(i); });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function(){ next(-1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ next(1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('is-open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') next(-1);
+    if(e.key==='ArrowRight') next(1);
+  });
+})();
+
+</script>
+</body>
+</html>
