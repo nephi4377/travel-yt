@@ -24,7 +24,7 @@
 - 每日餐食依正式 PDF【食】；手機頁有十日總覽表（自費「土耳其之夜」非正餐、不列入）
 - 卡帕多奇亞自費（到當地跟領隊報名，價錢以現場為準）：吉普 USD 100、土耳其之夜 USD 70
 - 正式每日內容見 `團行程.md`；手機主稿見 `public/turkey-2026-12/`
-- 獨立遊記：[遊記.md](遊記.md)／[`public/s/cire9i3p/`](../../public/s/cire9i3p/index.html)（98 張）；[圖資索引.md](圖資索引.md)
+- 獨立遊記：[遊記.md](遊記.md)／[`public/s/cire9i3p/`](../../public/s/cire9i3p/index.html)（99 張照片・6 支短片）；[圖資索引.md](圖資索引.md)
 - 迭代紀錄：[迭代紀錄.md](迭代紀錄.md)
 - 旅行「今天」／頁頂狀態時區：`Europe/Istanbul`
 
