@@ -1,5 +1,7 @@
 # 影片與剪輯（太大，不要進 GitHub）
 *.mp4
+# 獨立遊記已壓縮短片（每支 < 5 MB）
+!public/s/cire9i3p/videos/*.mp4
 *.mov
 *.mkv
 *.avi
